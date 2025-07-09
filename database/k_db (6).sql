@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jun 24, 2025 at 03:05 PM
+-- Generation Time: Jul 03, 2025 at 10:06 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -145,6 +145,32 @@ INSERT INTO `hasil_parameter` (`id`, `hasil_lab_id`, `parameter_id`, `nilai`) VA
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `hasil_pemeriksaan`
+--
+
+CREATE TABLE `hasil_pemeriksaan` (
+  `id` int NOT NULL,
+  `konsultasi_id` int DEFAULT NULL,
+  `keluhan` text,
+  `diagnosa` text,
+  `tindakan` text,
+  `obat` varchar(255) DEFAULT NULL,
+  `dosis` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `hasil_pemeriksaan`
+--
+
+INSERT INTO `hasil_pemeriksaan` (`id`, `konsultasi_id`, `keluhan`, `diagnosa`, `tindakan`, `obat`, `dosis`, `created_at`) VALUES
+(12, 24, 'dsa', 'dasdsa', 'ddasdas', 'aads', 'das', '2025-06-25 06:08:21'),
+(15, 27, 'Bintang', 'ASD', 'ADS', 'DSA', 'DSA', '2025-06-27 08:52:49'),
+(17, 29, 'dssa', 'dassa', 'dssaa', 'dssa', 'dsass', '2025-07-03 03:09:20');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `jadwal_konsultasi`
 --
 
@@ -155,7 +181,6 @@ CREATE TABLE `jadwal_konsultasi` (
   `nama_pasien` varchar(100) DEFAULT NULL,
   `tanggal` date DEFAULT NULL,
   `jam` time DEFAULT NULL,
-  `waktu` datetime NOT NULL,
   `status` enum('terjadwal','selesai','batal') DEFAULT 'terjadwal',
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -164,8 +189,15 @@ CREATE TABLE `jadwal_konsultasi` (
 -- Dumping data for table `jadwal_konsultasi`
 --
 
-INSERT INTO `jadwal_konsultasi` (`id`, `id_dokter`, `id_pasien`, `nama_pasien`, `tanggal`, `jam`, `waktu`, `status`, `created_at`) VALUES
-(1, 7, 1, 'Asd', '2025-06-17', '19:44:43', '2025-06-24 14:24:59', 'terjadwal', '2025-06-24 14:40:00');
+INSERT INTO `jadwal_konsultasi` (`id`, `id_dokter`, `id_pasien`, `nama_pasien`, `tanggal`, `jam`, `status`, `created_at`) VALUES
+(24, 7, 1, 'zxc', '2025-06-11', '02:45:00', 'selesai', '2025-06-24 15:45:41'),
+(25, 7, 1, 'zxc', '2025-06-04', '13:27:00', 'selesai', '2025-06-25 06:23:18'),
+(26, 7, 2, 'wer', '2025-06-29', '13:00:00', 'selesai', '2025-06-25 06:49:42'),
+(27, 7, 1, 'zxc', '2025-06-04', '12:00:00', 'selesai', '2025-06-27 08:51:53'),
+(28, 7, 1, 'zxc', '2025-06-04', '12:12:00', 'selesai', '2025-06-30 03:21:57'),
+(29, 7, 2, 'wer', '2025-07-16', '22:22:00', 'selesai', '2025-07-01 11:51:30'),
+(30, 7, 3, 'Rizqi Andiria', '2025-07-03', '10:38:00', 'terjadwal', '2025-07-03 03:38:08'),
+(31, 7, 4, 'IrsyadLolicon', '2025-07-03', '10:48:00', 'terjadwal', '2025-07-03 03:48:55');
 
 -- --------------------------------------------------------
 
@@ -206,17 +238,20 @@ CREATE TABLE `konsultasi` (
   `id` int NOT NULL,
   `pasien_id` int NOT NULL,
   `dokter_id` int NOT NULL,
-  `keluhan` text,
   `tanggal_konsultasi` datetime DEFAULT CURRENT_TIMESTAMP,
-  `status` enum('menunggu','selesai') DEFAULT 'menunggu'
+  `status` enum('menunggu','selesai','terjadwal') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT 'menunggu'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `konsultasi`
 --
 
-INSERT INTO `konsultasi` (`id`, `pasien_id`, `dokter_id`, `keluhan`, `tanggal_konsultasi`, `status`) VALUES
-(1, 67, 65, 'dsaadsa', '2025-06-24 21:24:34', 'menunggu');
+INSERT INTO `konsultasi` (`id`, `pasien_id`, `dokter_id`, `tanggal_konsultasi`, `status`) VALUES
+(9, 1, 7, '2025-06-25 13:23:05', 'terjadwal'),
+(10, 2, 7, '2025-06-25 13:46:12', 'terjadwal'),
+(11, 1, 7, '2025-06-27 15:51:18', 'terjadwal'),
+(12, 1, 7, '2025-06-30 10:20:54', 'terjadwal'),
+(13, 2, 7, '2025-07-01 18:51:05', 'terjadwal');
 
 -- --------------------------------------------------------
 
@@ -286,7 +321,10 @@ CREATE TABLE `pasien` (
 --
 
 INSERT INTO `pasien` (`id`, `user_id`, `nik`, `alamat`, `tanggal_lahir`) VALUES
-(1, 67, '01234567891234567890', 'zxc', '2025-06-04');
+(1, 67, '01234567891234567890', 'zxc', '2025-06-04'),
+(2, 72, '01234567891234567891', 'adsaasda', '2025-06-04'),
+(3, 73, '12345678901234567832', 'fd', '2001-06-12'),
+(4, 74, 'xcv', 'xcv', '2025-07-02');
 
 -- --------------------------------------------------------
 
@@ -310,23 +348,29 @@ INSERT INTO `petugas` (`id`, `user_id`, `kontak`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `rekam_medis`
+-- Table structure for table `rujukan`
 --
 
-CREATE TABLE `rekam_medis` (
+CREATE TABLE `rujukan` (
   `id` int NOT NULL,
-  `pasien_id` int NOT NULL,
-  `dokter_id` int NOT NULL,
-  `tanggal` datetime NOT NULL,
-  `keluhan` text,
-  `diagnosa` text,
-  `tindakan` text,
-  `resep_obat` text,
-  `hasil_lab` text,
-  `anjuran` text,
-  `rujukan` text,
-  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+  `id_pasien` int NOT NULL,
+  `id_dokter_pengirim` int NOT NULL,
+  `tanggal_rujukan` date NOT NULL,
+  `alasan` text,
+  `catatan` text,
+  `status` enum('dikirim','diterima','ditolak') DEFAULT 'dikirim',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `hasil_pemeriksaan_id` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `rujukan`
+--
+
+INSERT INTO `rujukan` (`id`, `id_pasien`, `id_dokter_pengirim`, `tanggal_rujukan`, `alasan`, `catatan`, `status`, `created_at`, `hasil_pemeriksaan_id`) VALUES
+(5, 1, 7, '2025-06-30', '1234321', '423432324', 'dikirim', '2025-06-30 09:31:49', NULL),
+(6, 1, 7, '2025-07-01', 'qwe', 'eqw', 'dikirim', '2025-07-01 10:19:45', 12),
+(7, 1, 7, '2025-07-03', 'gtau', ' gtasu', 'dikirim', '2025-07-03 03:09:45', 15);
 
 -- --------------------------------------------------------
 
@@ -365,7 +409,9 @@ INSERT INTO `users` (`id`, `username`, `password`, `nama_lengkap`, `role`) VALUE
 (65, '123', '$2y$10$saKYnNkIlWpBLyfXAnllQOa.FTmiMR70cm2N/SlrsDTLHPt9U9n1a', 'Bintang', 'dokter'),
 (66, 'qwe', '$2y$10$d8Gw12MKuXptX.s.6t7p/.utj3e19emWj3FZY0GJtx56HZFafA8Ra', 'qwe', 'petugas'),
 (67, 'zxc', '$2y$10$Fvg8AtdlqFkxlvnP0qFikeJBUPCyRzVBx4tkPg5m1nGTOG2RGKSBK', 'zxc', 'pasien'),
-(72, 'wer', '$2y$10$zTtyPaLbjQiFHa9cqvUaieO4n0oIQXwGhKWxjP75rdrrJZpMeclha', 'wer', 'pasien');
+(72, 'wer', '$2y$10$zTtyPaLbjQiFHa9cqvUaieO4n0oIQXwGhKWxjP75rdrrJZpMeclha', 'wer', 'pasien'),
+(73, 'sdf', '$2y$10$t8MZkSgoejtwO8oIET.LVuvSR/OHrrDGiSYL1I2/YS9bmMOL/D6Km', 'Rizqi Andiria', 'pasien'),
+(74, 'xcv', '$2y$10$O2tKx/3UySh6ciO6KUer9OQtYlZI1vYtm9ms.UlWVqFsA4qZyFulW', 'IrsyadLolicon', 'pasien');
 
 --
 -- Indexes for dumped tables
@@ -409,6 +455,13 @@ ALTER TABLE `hasil_parameter`
   ADD KEY `parameter_id` (`parameter_id`);
 
 --
+-- Indexes for table `hasil_pemeriksaan`
+--
+ALTER TABLE `hasil_pemeriksaan`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `hasil_pemeriksaan_ibfk_1` (`konsultasi_id`);
+
+--
 -- Indexes for table `jadwal_konsultasi`
 --
 ALTER TABLE `jadwal_konsultasi`
@@ -427,8 +480,8 @@ ALTER TABLE `jenis_pemeriksaan`
 --
 ALTER TABLE `konsultasi`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `pasien_id` (`pasien_id`),
-  ADD KEY `dokter_id` (`dokter_id`);
+  ADD KEY `dokter_id` (`dokter_id`),
+  ADD KEY `pasien_id` (`pasien_id`);
 
 --
 -- Indexes for table `llm_rekomendasi`
@@ -460,12 +513,13 @@ ALTER TABLE `petugas`
   ADD KEY `user_id` (`user_id`);
 
 --
--- Indexes for table `rekam_medis`
+-- Indexes for table `rujukan`
 --
-ALTER TABLE `rekam_medis`
+ALTER TABLE `rujukan`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `pasien_id` (`pasien_id`),
-  ADD KEY `dokter_id` (`dokter_id`);
+  ADD KEY `id_pasien` (`id_pasien`),
+  ADD KEY `id_dokter_pengirim` (`id_dokter_pengirim`),
+  ADD KEY `fk_rujukan_hasil_pemeriksaan` (`hasil_pemeriksaan_id`);
 
 --
 -- Indexes for table `spk_hasil`
@@ -516,10 +570,16 @@ ALTER TABLE `hasil_parameter`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
 
 --
+-- AUTO_INCREMENT for table `hasil_pemeriksaan`
+--
+ALTER TABLE `hasil_pemeriksaan`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+
+--
 -- AUTO_INCREMENT for table `jadwal_konsultasi`
 --
 ALTER TABLE `jadwal_konsultasi`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `jenis_pemeriksaan`
@@ -531,7 +591,7 @@ ALTER TABLE `jenis_pemeriksaan`
 -- AUTO_INCREMENT for table `konsultasi`
 --
 ALTER TABLE `konsultasi`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `llm_rekomendasi`
@@ -549,7 +609,7 @@ ALTER TABLE `parameter_pemeriksaan`
 -- AUTO_INCREMENT for table `pasien`
 --
 ALTER TABLE `pasien`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `petugas`
@@ -558,10 +618,10 @@ ALTER TABLE `petugas`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
--- AUTO_INCREMENT for table `rekam_medis`
+-- AUTO_INCREMENT for table `rujukan`
 --
-ALTER TABLE `rekam_medis`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+ALTER TABLE `rujukan`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `spk_hasil`
@@ -573,7 +633,7 @@ ALTER TABLE `spk_hasil`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
 
 --
 -- Constraints for dumped tables
@@ -613,6 +673,12 @@ ALTER TABLE `hasil_parameter`
   ADD CONSTRAINT `hasil_parameter_ibfk_2` FOREIGN KEY (`parameter_id`) REFERENCES `parameter_pemeriksaan` (`id`);
 
 --
+-- Constraints for table `hasil_pemeriksaan`
+--
+ALTER TABLE `hasil_pemeriksaan`
+  ADD CONSTRAINT `hasil_pemeriksaan_ibfk_1` FOREIGN KEY (`konsultasi_id`) REFERENCES `jadwal_konsultasi` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+--
 -- Constraints for table `jadwal_konsultasi`
 --
 ALTER TABLE `jadwal_konsultasi`
@@ -623,8 +689,8 @@ ALTER TABLE `jadwal_konsultasi`
 -- Constraints for table `konsultasi`
 --
 ALTER TABLE `konsultasi`
-  ADD CONSTRAINT `konsultasi_ibfk_1` FOREIGN KEY (`pasien_id`) REFERENCES `users` (`id`),
-  ADD CONSTRAINT `konsultasi_ibfk_2` FOREIGN KEY (`dokter_id`) REFERENCES `users` (`id`);
+  ADD CONSTRAINT `konsultasi_ibfk_1` FOREIGN KEY (`dokter_id`) REFERENCES `dokter` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  ADD CONSTRAINT `konsultasi_ibfk_2` FOREIGN KEY (`pasien_id`) REFERENCES `pasien` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 
 --
 -- Constraints for table `llm_rekomendasi`
@@ -651,11 +717,12 @@ ALTER TABLE `petugas`
   ADD CONSTRAINT `petugas_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `rekam_medis`
+-- Constraints for table `rujukan`
 --
-ALTER TABLE `rekam_medis`
-  ADD CONSTRAINT `rekam_medis_ibfk_1` FOREIGN KEY (`pasien_id`) REFERENCES `users` (`id`),
-  ADD CONSTRAINT `rekam_medis_ibfk_2` FOREIGN KEY (`dokter_id`) REFERENCES `users` (`id`);
+ALTER TABLE `rujukan`
+  ADD CONSTRAINT `fk_rujukan_hasil_pemeriksaan` FOREIGN KEY (`hasil_pemeriksaan_id`) REFERENCES `hasil_pemeriksaan` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `rujukan_ibfk_1` FOREIGN KEY (`id_pasien`) REFERENCES `pasien` (`id`),
+  ADD CONSTRAINT `rujukan_ibfk_2` FOREIGN KEY (`id_dokter_pengirim`) REFERENCES `dokter` (`id`);
 
 --
 -- Constraints for table `spk_hasil`

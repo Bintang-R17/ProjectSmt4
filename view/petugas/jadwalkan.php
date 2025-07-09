@@ -11,6 +11,7 @@
 <body class="petugas-page">
   <div class="container">
     <h2>Permintaan Konsultasi</h2>
+    <li><a href="index.php?page=form-buat-jadwal">Buat Jadwal Konsultasi</a></li>
     <?php if (empty($permintaan)) : ?>
       <p><em>Tidak ada permintaan konsultasi saat ini.</em></p>
     <?php endif; ?>

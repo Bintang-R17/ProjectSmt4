@@ -8,7 +8,7 @@ class GroqAIService {
     private $apiUrl;
     
     public function __construct() {
-        $this->apiKey = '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';
+        $this->apiKey = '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';
         $this->apiUrl = 'https://api.groq.com/openai/v1/chat/completions';
     }
     

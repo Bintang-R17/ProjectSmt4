@@ -17,11 +17,11 @@ $hasil_lab_saya = 1;
   	<div class="sidebar pasien">
     <h2><i class="fas fa-user"></i> Dashboard Pasien</h2>
     <ul>
-      <li><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
-      <li><a href="#"><i class="fas fa-calendar-check"></i> Jadwal Saya</a></li>
-      <li><a href="#"><i class="fas fa-file-medical"></i> Rekam Medis</a></li>
-      <li><a href="#"><i class="fas fa-vials"></i> Hasil Lab</a></li>
-      <li><a href="logout.php" onclick="return confirm('Yakin ingin logout?')"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      <li><a href="index.php?page=dashboard-pasien"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="index.php?page=jadwal-pasien"><i class="fas fa-calendar-check"></i> Jadwal Saya</a></li>
+      <li><a href="index.php?page=rekam-medis"><i class="fas fa-file-medical"></i> Rekam Medis</a></li>
+      <li><a href="index.php?page=hasil-lab-pasien"><i class="fas fa-vials"></i> Hasil Lab</a></li>
+      <li><a href="index.php?page=logout" onclick="return confirm('Yakin ingin logout?')"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
     </ul>
   </div>
 
@@ -32,7 +32,6 @@ $hasil_lab_saya = 1;
     <header class="navbar navbar-pasien">
       <div class="welcome">
         <h1><i class="fas fa-user"></i> Dashboard Pasien</h1>
-        <p>Selamat datang! Semoga sehat selalu 🌿</p>
       </div>
       <div class="profile">
         <i class="fas fa-bell"></i>
@@ -41,7 +40,7 @@ $hasil_lab_saya = 1;
           <div class="dropdown-content">
             <a href="#">Profil</a>
             <a href="#">Pengaturan</a>
-            <a href="index.php?page=logout" onclick="return confirm('Yakin ingin logout?')">Logout</a>
+            <a href="index.php?page=logout">Logout</a>
           </div>
         </div>
       </div>
@@ -109,7 +108,7 @@ $hasil_lab_saya = 1;
         <i class="fas fa-file-pdf"></i> Cetak Rekam Medis
       </button>
     </section>
-
+  
   </div>
 </body>
 </html>

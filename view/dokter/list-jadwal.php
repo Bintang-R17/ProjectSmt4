@@ -1,3 +1,8 @@
+<?php
+echo "<pre>DEBUG - User ID (from session): ";
+    var_dump($id_dokter);
+    echo "</pre>";?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>

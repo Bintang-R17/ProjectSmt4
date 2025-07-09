@@ -134,38 +134,81 @@
 }
 
     public function getRekamMedisByUser($user_id) {
-    $query = "
-        SELECT 
-            jk.id AS id_jadwal,
-            jk.tanggal,
-            jk.jam,
-            u.nama_lengkap AS nama_pasien,
-            hp.keluhan,
-            hp.diagnosa,
-            hp.tindakan,
-            hp.obat,
-            hp.dosis
-        FROM hasil_pemeriksaan hp
-        JOIN jadwal_konsultasi jk ON hp.konsultasi_id = jk.id
-        JOIN pasien p ON jk.id_pasien = p.id
-        JOIN users u ON p.user_id = u.id
-        WHERE jk.status = 'selesai' AND u.id = ?
-        ORDER BY jk.tanggal DESC, jk.jam DESC
-    ";
+        $query = "
+            SELECT 
+                jk.id AS id_jadwal,
+                jk.tanggal,
+                jk.jam,
+                u.nama_lengkap AS nama_pasien,
+                hp.keluhan,
+                hp.diagnosa,
+                hp.tindakan,
+                hp.obat,
+                hp.dosis
+            FROM hasil_pemeriksaan hp
+            JOIN jadwal_konsultasi jk ON hp.konsultasi_id = jk.id
+            JOIN pasien p ON jk.id_pasien = p.id
+            JOIN users u ON p.user_id = u.id
+            WHERE jk.status = 'selesai' AND u.id = ?
+            ORDER BY jk.tanggal DESC, jk.jam DESC
+        ";
 
-    $stmt = $this->conn->prepare($query);
-    $stmt->bind_param("i", $user_id);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    return $result->fetch_all(MYSQLI_ASSOC);
-}
+        $stmt = $this->conn->prepare($query);
+        $stmt->bind_param("i", $user_id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
 
     public function getHariKosong($id_dokter) {
         $result = mysqli_query($this->conn, "SELECT hari FROM hari_kosong WHERE id_dokter = $id_dokter");
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
+    public function getAllJadwalForPetugas() {
+        $query = "
+            SELECT jk.*, 
+                u_dokter.nama_lengkap AS nama_dokter, 
+                d.spesialisasi,
+                u_pasien.nama_lengkap AS nama_pasien
+            FROM jadwal_konsultasi jk
+            JOIN dokter d ON jk.id_dokter = d.id
+            JOIN users u_dokter ON d.user_id = u_dokter.id
+            JOIN pasien p ON jk.id_pasien = p.id
+            JOIN users u_pasien ON p.user_id = u_pasien.id
+            ORDER BY jk.tanggal DESC, jk.jam DESC
+        ";
 
-    
+        $result = $this->conn->query($query);
+        return $result->fetch_all(MYSQLI_ASSOC);
     }
 
-    ?>
+    public function readAllWithPembayaran() {
+    $query = "
+        SELECT 
+            jk.id AS jadwal_id,
+            u_pasien.nama_lengkap AS nama_pasien,
+            u_dokter.nama_lengkap AS nama_dokter,
+            d.spesialisasi,
+            jk.tanggal,
+            jk.jam,
+            jk.status,
+            pb.status AS status_pembayaran,
+            pb.metode_pembayaran,
+            pb.nominal
+        FROM jadwal_konsultasi jk
+        JOIN pasien p ON jk.id_pasien = p.id
+        JOIN users u_pasien ON p.user_id = u_pasien.id
+        JOIN dokter d ON jk.id_dokter = d.id
+        JOIN users u_dokter ON d.user_id = u_dokter.id
+        LEFT JOIN hasil_pemeriksaan hp ON hp.konsultasi_id = jk.id
+        LEFT JOIN pembayaran pb ON pb.hasil_pemeriksaan_id = hp.id
+        ORDER BY jk.tanggal DESC
+    ";
+
+    $result = $this->conn->query($query);
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
+
+
+}
+?>

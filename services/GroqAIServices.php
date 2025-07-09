@@ -9,7 +9,7 @@ class GroqAIService {
     private $apiUrl;
     
     public function __construct() {
-        $this->apiKey = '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';
+        $this->apiKey = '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';
         $this->apiUrl = 'https://api.groq.com/openai/v1/chat/completions';
     }
     
@@ -26,7 +26,7 @@ class GroqAIService {
         $messages[] = ["role" => "user", "content" => $userMessage];
         
         $payload = [
-            "model" => "meta-llama/llama-4-scout-17b-16e-instruct",
+            "model" => "llama3-8b-8192",
             "messages" => $messages,
             "temperature" => 0.7,
             "max_tokens" => 1000

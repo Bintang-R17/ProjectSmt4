@@ -82,7 +82,8 @@ class AuthController {
     }
 
     public function logout() {
-        startSession(); // Jika belum dimulai
+        session_start();
+        // Hapus semua variabel session
         session_unset(); // Hapus semua variabel session
         session_destroy(); // Hancurkan session
         header("Location: index.php?page=login");

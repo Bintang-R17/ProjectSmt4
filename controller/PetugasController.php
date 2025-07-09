@@ -37,8 +37,81 @@ if (!$user_id) {
         echo "Gagal menyimpan data petugas.";
     }
 }
+    public function formTambahPasien() {
+        require __DIR__ . '/../view/petugas/tambah-pasien.php';
+    }
 
+    public function simpanPasienBaru() {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $username = $_POST['username'];
+            $password = $_POST['password'];
+            $nama_lengkap = $_POST['nama_lengkap'];
+            $nik = $_POST['nik'];
+            $alamat = $_POST['alamat'];
+            $tanggal_lahir = $_POST['tanggal_lahir'];
 
+            // 1. Simpan user (ke tabel users)
+            $user = new User();
+            $user->username = $username;
+            $user->password = $password;
+            $user->nama_lengkap = $nama_lengkap;
+            $user->role = 'pasien';
+
+            if ($user->create()) {
+                $user_id = $user->id;
+
+                // 2. Simpan pasien (ke tabel pasien)
+                $pasien = new Pasien(null); // karena construct-nya dari User
+                $pasien->user_id = $user_id;
+                $pasien->nik = $nik;
+                $pasien->alamat = $alamat;
+                $pasien->tanggal_lahir = $tanggal_lahir;
+
+                if ($pasien->create()) {
+                    echo "<script>alert('Pasien berhasil ditambahkan!'); window.location.href='index.php?page=pasien-list';</script>";
+                    return;
+                } else {
+                    echo "Gagal menyimpan data pasien.";
+                }
+            } else {
+                echo "Gagal menyimpan data user.";
+            }
+        }
+    }
+
+    public function listPasien() {
+        $db = new Database();
+        $conn = $db->getConnection();
+        
+        $pasienModel = new Pasien($db);
+        $data_pasien = $pasienModel->readAll();
+
+        include __DIR__ . '/../view/petugas/list-pasien.php'; // arahkan ke view list
+    }
+
+    public function formRequestKonsultasi($id_pasien) {
+        $db = new Database();
+        $dokterModel = new Dokter($db);
+        $pasienModel = new Pasien($db);
+
+        $dokterList = $dokterModel->readAll();
+        $pasien = $pasienModel->readOne($id_pasien);
+
+        include __DIR__ . '/../view/petugas/form-req-jadwal.php';
+    }
+
+    public function simpanRequestKonsultasi() {
+        $db = new Database();
+        $konsultasiModel = new Konsultasi($db);
+
+        $id_pasien = $_POST['id_pasien'];
+        $id_dokter = $_POST['id_dokter'];
+
+        $konsultasiModel->requestJadwal($id_pasien, $id_dokter); // Simpan status "menunggu"
+
+        $_SESSION['success'] = "Permintaan konsultasi berhasil dikirim.";
+        header("Location: index.php?page=list-konsultasi");
+}
     
 }
 ?>

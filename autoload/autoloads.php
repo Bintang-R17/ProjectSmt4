@@ -14,14 +14,17 @@ require_once __DIR__ . '/../controller/PetugasController.php';
 require_once __DIR__ . '/../controller/DokterController.php';
 require_once __DIR__ . '/../controller/PasienController.php';
 require_once __DIR__ . '/../controller/RujukanController.php';
+require_once __DIR__ . '/../controller/PaymentController.php';
 require_once __DIR__ . '/../controller/MedicalAnalysisController.php';
 
 
 // Autoload utils
 require_once __DIR__ . '/../controller/utils/middleware.php';
+require_once __DIR__ . '/../controller/utils/cache.php';
 
 // Autoload Model
 require_once __DIR__ . '/../model/dokter.php';
+require_once __DIR__ . '/../model/pembayaran.php';
 require_once __DIR__ . '/../model/petugas.php';
 require_once __DIR__ . '/../model/pasien.php';
 require_once __DIR__ . '/../model/user.php';

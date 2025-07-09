@@ -57,13 +57,13 @@ class Dokter extends User {
     }
 
     public function getByUserId($user_id) {
-    $query = "SELECT * FROM dokter WHERE user_id = ? LIMIT 1";
-    $stmt = $this->conn->prepare($query);
-    $stmt->bind_param("i", $user_id);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    return $result->fetch_assoc();
-}
+        $query = "SELECT * FROM dokter WHERE user_id = ? LIMIT 1";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bind_param("i", $user_id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc();
+    }
 
 
     public function getBySpesialisasi($spesialisasi) {

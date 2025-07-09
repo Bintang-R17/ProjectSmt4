@@ -23,8 +23,8 @@ $hasil_lab_baru = 7;
       <li><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
       <li><a href="index.php?page=list-pasien"><i class="fas fa-users"></i> Daftar Pasien</a></li>
       <li><a href="index.php?page=list-jadwal"><i class="fas fa-calendar-alt"></i> Jadwal Konsultasi</a></li>
-      <li><a href="index.php?page=list-jadwal"><i class="fas fa-paper-plane"></i> Kirim Rujukan </a></li>
-      <li><a href="index.php?page=list-jadwal"><i class="fas fa-user-shield "></i> Hubungi Petugas </a></li>
+      <!-- <li><a href="index.php?page=list-jadwal"><i class="fas fa-paper-plane"></i> Kirim Rujukan </a></li> -->
+      <!-- <li><a href="index.php?page=list-jadwal"><i class="fas fa-user-shield "></i> Hubungi Petugas </a></li> -->
       <li><a href="index.php?page=logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
     </ul>
   </div>

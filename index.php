@@ -3,6 +3,8 @@
 include_once __DIR__ . '/autoload/autoloads.php';
 
 startSession();
+$db = new Database();
+$conn = $db->getConnection();
 $page = $_GET['page'] ?? 'login'; // default login
 
 switch ($page) {
@@ -57,8 +59,6 @@ switch ($page) {
         $dokterModel = new Dokter($db);
         require 'view/dokter/dashboard.php';
         break;
-
-
 
     case 'dashboard-petugas':
         checkRole('petugas');
@@ -150,6 +150,11 @@ switch ($page) {
         $controller->rekamMedisPasien($_GET['id']); // id = pasien_id
         break;
 
+    case 'rekam-medis':
+        $controller = new JadwalController();
+        $controller->rekamMedisPasien($_GET[$_SESSION['pasien_id']]); // id = pasien_id
+        break;
+
     case 'form-rujukan':
         $controller = new RujukanController();
         $controller->createForm();
@@ -165,8 +170,57 @@ switch ($page) {
         $controller = new RujukanController();
         $controller->listRujukanPetugas();
         break;
+    
+    case 'tambah-pasien':
+        $controller = new PetugasController();
+        $controller->formTambahPasien();
+        break;
 
+    case 'proses-tambah-pasien':
+        $controller = new PetugasController();
+        $controller->simpanPasienBaru();
+        break;
+    
+    case 'list-pasien-petugas':
+        $controller = new PetugasController();
+        $controller->listPasien();
+        break;
+    
+    case 'form-request-konsultasi':
+        $controller = new PetugasController();
+        $controller->formRequestKonsultasi($_GET['id_pasien']);
+        break;
 
+    case 'simpan-request-konsultasi':
+        $controller = new PetugasController();
+        $controller->simpanRequestKonsultasi();
+        break;
+    
+     case 'form-buat-jadwal':
+        $controller = new JadwalController();
+        $controller->formBuatJadwal();
+        break;
+
+    case 'buat-jadwal':
+        $controller = new JadwalController();
+        $controller->simpanJadwalLangsung();
+        break;
+
+    case 'list-jadwal-petugas':
+        $controller = new JadwalController();
+        $controller->listJadwalPetugas();
+        break;
+
+    case 'rekam-medis-petugas':
+        $controller = new JadwalController();
+        $controller->rekamMedisPetugas(pasien_id: $_GET['id']); 
+        break;
+
+    case 'bayar':
+        $controller = new PaymentController($conn);
+        $controller->BuatTransaksi($_GET['jadwal_id']);
+        break;
+        
     default:
         echo "404 - Halaman tidak ditemukan.";
         break;

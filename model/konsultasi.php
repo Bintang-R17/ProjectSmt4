@@ -127,11 +127,29 @@ class Konsultasi
         $stmt->execute();
     }
 
+    // public function requestJadwal($id_pasien, $id_dokter) {
+    //     $stmt = $this->conn->prepare("INSERT INTO konsultasi (pasien_id, dokter_id, status) VALUES (?, ?, 'menunggu')");
+    //     $stmt->bind_param("ii", $id_pasien, $id_dokter);
+    //     $stmt->execute();   
+    // }
     public function requestJadwal($id_pasien, $id_dokter) {
         $stmt = $this->conn->prepare("INSERT INTO konsultasi (pasien_id, dokter_id, status) VALUES (?, ?, 'menunggu')");
+        
+        if (!$stmt) {
+            // Untuk debugging jika query gagal disiapkan
+            die("Prepare failed: " . $this->conn->error);
+        }
+
         $stmt->bind_param("ii", $id_pasien, $id_dokter);
-        $stmt->execute();   
+        
+        if ($stmt->execute()) {
+            // Return ID konsultasi yang baru dibuat
+            return $this->conn->insert_id;
+        } else {
+            return false;
+        }
     }
+
 }
 
 ?>

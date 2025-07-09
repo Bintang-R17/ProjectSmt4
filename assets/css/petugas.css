@@ -1,0 +1,342 @@
+/* === FORM TAMBAH PASIEN === */
+.form-container {
+    max-width: 900px;
+    width: 100%;
+    margin: 40px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.form-container h4 {
+    font-size: 22px;
+    margin-bottom: 25px;
+    color: #1c1c1c;
+}
+
+.form-container .form-label {
+    font-weight: 600;
+    color: #2a2525;
+}
+
+.form-container .form-control,
+.form-container textarea {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 10px 12px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-container .form-control:focus {
+    border-color: #007bff;
+    box-shadow: none;
+}
+
+.form-container button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.form-container .btn-success {
+    background-color: #28a745;
+    border: none;
+}
+
+.form-container .btn-secondary {
+    background-color: #6c757d;
+    border: none;
+    margin-left: 10px;
+}
+
+@media (max-width: 768px) {
+    .form-container {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+}
+
+.main-content {
+  margin-left: 0 !important;
+}
+
+/* === REKAM MEDIS PASIEN === */
+
+body {
+  background-color: #d0e2fc; /* sama dengan tema dashboard */
+  font-family: 'Segoe UI', sans-serif;
+  color: #2a2525;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(to right, #28a745, #65b56f);
+  color: white;
+  padding: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-body {
+  padding: 25px;
+  background-color: #ffffff;
+  border-radius: 0 0 12px 12px;
+}
+
+/* === TABLE === */
+.table-responsive {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table.table {
+  border: none;
+  background-color: #ffffff;
+  margin-bottom: 0;
+}
+
+table.table th,
+table.table td {
+  padding: 12px 15px;
+  font-size: 14px;
+}
+
+table.table thead th {
+  background-color: #f5f7fa;
+  color: #333;
+  font-weight: 600;
+  border-bottom: 2px solid #ddd;
+}
+
+table.table-striped tbody tr:nth-child(even) {
+  background-color: #f0f4f8;
+}
+
+table.table-bordered th,
+table.table-bordered td {
+  border: 1px solid #dee2e6;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  table.table th,
+  table.table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+/* === JADWALKAN KONSULTASI - PETUGAS === */
+
+body.petugas-page {
+  background-color: #d0e2fc;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #2a2525;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #1c1c1c;
+}
+
+/* Link buat jadwal */
+.container li {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+.container a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.container a:hover {
+  text-decoration: underline;
+}
+
+/* Form box */
+.form-box {
+  background-color: #f8fbff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  margin-bottom: 25px;
+  border-left: 5px solid #007bff;
+}
+
+.form-box p {
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.form-box label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.form-box input[type="text"],
+.form-box input[type="time"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-top: 5px;
+  transition: border-color 0.3s;
+}
+
+.form-box input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Button submit */
+.form-box button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.form-box button:hover {
+  background-color: #218838;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    margin: 20px 10px;
+    padding: 15px;
+  }
+
+  .form-box {
+    padding: 15px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .form-box button {
+    width: 100%;
+  }
+}
+
+/* === FORM BUAT JADWAL KONSULTASI === */
+
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.container h2 {
+  font-size: 24px;
+  color: #1c1c1c;
+  margin-bottom: 30px;
+}
+
+/* Form wrapper */
+form {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid #0d6efd;
+}
+
+/* Label dan input */
+form .form-label {
+  font-weight: 600;
+  color: #2a2525;
+}
+
+form .form-select,
+form .form-control {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px 12px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+form .form-control:focus,
+form .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: none;
+}
+
+/* Tombol */
+form button[type="submit"] {
+  background-color: #0d6efd;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 8px;
+  margin-top: 10px;
+  color: white;
+  transition: background-color 0.2s ease;
+}
+
+form button[type="submit"]:hover {
+  background-color: #0b5ed7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    margin: 20px 15px;
+    padding: 10px;
+  }
+
+  form {
+    padding: 20px;
+  }
+
+  form button[type="submit"] {
+    width: 100%;
+  }
+}
