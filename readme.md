@@ -14,5 +14,3 @@ PROJECTSMT4/
 └── readme.md # Dokumentasi proyek ini
 
 ---
-
-Note : View Admin pada manage masih bernama dokter.php seharusnya manage.php

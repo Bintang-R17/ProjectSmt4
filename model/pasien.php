@@ -143,26 +143,42 @@ public function getLabDetailsWithParametersByUserId($user_id) {
             hl.tanggal,
             hl.catatan,
             jp.nama AS jenis_pemeriksaan,
-            hp.nama_parameter,
+            pp.nama_parameter,
             hp.nilai,
-            hp.nilai_min,
-            hp.nilai_max,
-            hp.satuan
+            pp.nilai_min,
+            pp.nilai_max,
+            pp.satuan
         FROM pasien p
         JOIN hasil_lab hl ON hl.pasien_id = p.id
         JOIN jenis_pemeriksaan jp ON hl.jenis_id = jp.id
         JOIN hasil_parameter hp ON hp.hasil_lab_id = hl.id
+        JOIN parameter_pemeriksaan pp ON hp.parameter_id = pp.id
         WHERE p.user_id = ?
-        ORDER BY hl.tanggal DESC, hl.id, hp.nama_parameter
+        ORDER BY hl.tanggal DESC, hl.id, pp.nama_parameter
     ";
 
     $stmt = $this->conn->prepare($query);
+    if (!$stmt) {
+        die("Prepare failed: " . $this->conn->error);
+    }
+
     $stmt->bind_param('i', $user_id);
     $stmt->execute();
     $result = $stmt->get_result();
 
-    return $result->fetch_all(MYSQLI_ASSOC);
+    $data = $result->fetch_all(MYSQLI_ASSOC);
+
+    // DEBUG LOG
+    echo "<h3>DEBUG</h3>";
+    echo "<pre>USER ID: $user_id\n";
+    print_r($data);
+    echo "</pre>";
+    exit;
+
+    return $data;
 }
+
+
 
 }
 ?>

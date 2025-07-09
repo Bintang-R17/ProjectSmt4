@@ -10,10 +10,12 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../controller/AuthController.php';
 require_once __DIR__ . '/../controller/UserController.php';
 require_once __DIR__ . '/../controller/JadwalController.php';
+require_once __DIR__ . '/../controller/HasilLabController.php';
 require_once __DIR__ . '/../controller/PetugasController.php';
 require_once __DIR__ . '/../controller/DokterController.php';
 require_once __DIR__ . '/../controller/PasienController.php';
 require_once __DIR__ . '/../controller/RujukanController.php';
+require_once __DIR__ . '/../controller/RekamMedisController.php';
 require_once __DIR__ . '/../controller/PaymentController.php';
 require_once __DIR__ . '/../controller/MedicalAnalysisController.php';
 

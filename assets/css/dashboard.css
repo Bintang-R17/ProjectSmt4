@@ -7,32 +7,18 @@
 
 body {
   font-family: "Segoe UI", sans-serif;
-  background-color: #d0e2fc;
+  background-color: #f6f9fc;
   display: flex;
 }
 
 /* === SIDEBAR PER ROLE === */
+/* === SIDEBAR UMUM === */
 .sidebar {
   width: 240px;
   color: rgb(42, 37, 37);
   height: 100vh;
   padding: 20px;
   position: fixed;
-}
-
-.sidebar.admin {
-  background-color: #ffffff;
-}
-
-.sidebar.dokter {
-  background-color: #ffffff;
-}
-
-.sidebar.pasien {
-  background-color: #ffffff;
-}
-
-.sidebar.petugas {
   background-color: #ffffff;
 }
 
@@ -46,6 +32,7 @@ body {
 
 .sidebar ul {
   list-style: none;
+  padding: 0;
 }
 
 .sidebar ul li {
@@ -63,19 +50,14 @@ body {
   transition: background-color 0.3s;
 }
 
-.sidebar.admin ul li a:hover {
+/* === HOVER STYLING BERDASARKAN ROLE === */
+body.admin .sidebar ul li a:hover,
+body.pasien .sidebar ul li a:hover {
   background-color: #0274ed75;
 }
 
-.sidebar.dokter ul li a:hover {
-  background-color: #0562c6;
-}
-
-.sidebar.pasien ul li a:hover {
-  background-color: #0274ed75;
-}
-
-.sidebar.petugas ul li a:hover {
+body.dokter .sidebar ul li a:hover,
+body.petugas .sidebar ul li a:hover {
   background-color: #0562c6;
 }
 
@@ -271,7 +253,7 @@ body {
 }
 
 .feature-item {
-  background-color: #8bc6dc;
+  background-color: #d0e2fc;
   padding: 20px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(23, 12, 12, 0.08);

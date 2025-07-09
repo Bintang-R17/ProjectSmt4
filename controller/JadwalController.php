@@ -147,12 +147,7 @@ class JadwalController {
 
         // Pastikan session aktif
         startSession();
-
-        // Debug session user_id
-        echo '<pre>';
-        print_r($_SESSION);
-        echo '</pre>';
-
+        
         $user_id = $_SESSION['user_id'] ?? null;
 
         if (!$user_id) {
@@ -176,11 +171,13 @@ class JadwalController {
                 $konsultasiModel->requestJadwal($id_pasien, $id_dokter);
                 echo "<script>alert('Permintaan konsultasi berhasil dikirim!');</script>";
             }
+            header("Location: index.php?page=dashboard-pasien");
         }
 
         // Tampilkan daftar dokter
         $list_dokter = $dokterModel->readAll();
         require __DIR__ . '/../view/pasien/request-jadwal.php';
+
     }
     public function formBuatJadwal() {
         $db = (new Database())->getConnection();

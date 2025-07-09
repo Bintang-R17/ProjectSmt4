@@ -92,7 +92,7 @@ switch ($page) {
         require 'view/admin/create/index.php';
         break;
     
-    case 'manage-user';
+    case 'manage-user':
         $user = new UserController();
         $user->manageUser();
         break;
@@ -220,7 +220,17 @@ switch ($page) {
         $controller = new PaymentController($conn);
         $controller->BuatTransaksi($_GET['jadwal_id']);
         break;
-        
+    
+    case 'pasien-rekam-medis':
+        $controller = new RekamMedisController($conn);
+        $controller->rekamMedisPasien();
+        break;
+    
+    case 'hasil-lab-pasien':
+        $controller = new RekamMedisController($conn);
+        $controller->listHasilLabSaya();
+        break;
+    
     default:
         echo "404 - Halaman tidak ditemukan.";
         break;

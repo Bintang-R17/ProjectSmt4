@@ -45,13 +45,7 @@ $hasil_lab_saya = 1;
         </div>
       </div>
     </header>
-
-    <!-- Status Bar -->
-    <div class="status-bar">
-      <span class="online">Sistem Aktif</span>
-      <span class="active">Layanan Tersedia</span>
-    </div>
-
+      
     <!-- Statistik -->
     <section class="stats">
       <div class="card green">
@@ -85,12 +79,12 @@ $hasil_lab_saya = 1;
         <div class="feature-item">
           <i class="fas fa-file-medical"></i>
           <h4>Rekam Medis</h4>
-          <button onclick="location.href='rekam_saya.php'">Lihat</button>
+          <button onclick="location.href='index.php?page=pasien-rekam-medis'">Lihat</button>
         </div>
         <div class="feature-item">
           <i class="fas fa-vial"></i>
           <h4>Hasil Lab</h4>
-          <button onclick="location.href='lab_saya.php'">Lihat</button>
+          <button onclick="location.href='index.php?page=hasil-lab-pasien'">Lihat</button>
         </div>
       </div>
     </section>
@@ -108,7 +102,7 @@ $hasil_lab_saya = 1;
         <i class="fas fa-file-pdf"></i> Cetak Rekam Medis
       </button>
     </section>
-  
+
   </div>
 </body>
 </html>

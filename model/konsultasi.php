@@ -121,7 +121,6 @@ class Konsultasi
 
 
     public function updateStatus($id, $status) {
-        echo "Status = '$status' (len: " . strlen($status) . ")<br>";
         $stmt = $this->conn->prepare("UPDATE konsultasi SET status = ? WHERE id = ?");
         $stmt->bind_param("si", $status, $id);
         $stmt->execute();
