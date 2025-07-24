@@ -1,14 +1,12 @@
 <?php
-
 require_once __DIR__ . '/../autoload/autoloads.php';
-
 
 class JadwalController {
     public function index() {
         $db = (new Database())->getConnection();
         $konsultasiModel = new Konsultasi($db);
         $jadwalModel = new JadwalKonsultasi($db);
-
+    
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id_konsultasi = $_POST['id_konsultasi'] ?? null;
             $tanggal = $_POST['tanggal'] ?? '';
@@ -18,13 +16,17 @@ class JadwalController {
             if ($dataKons) {
                 $jadwalModel->buatJadwal(
                     $dataKons['dokter_id'],
-                    $dataKons['id_pasien'],      
+                    $dataKons['id_pasien'],
                     $dataKons['nama_pasien'],
                     $tanggal,
                     $jam
                 );
                 $konsultasiModel->updateStatus($id_konsultasi, 'terjadwal');
                 
+                // Set session notifikasi
+                $_SESSION['notif'] = 'Jadwal berhasil dibuat!';
+                header("Location: index.php?page=manage-jadwal");
+                exit;
             }
         }
 
@@ -79,6 +81,7 @@ class JadwalController {
             $update = $db->prepare("UPDATE jadwal_konsultasi SET status = 'selesai' WHERE id = ?");
             $update->bind_param("i", $konsultasi_id);
             $update->execute();
+            $_SESSION['success'] = "Data berhasil disimpan!";
 
             // 3. Redirect atau notifikasi
             header("Location: index.php?page=list-jadwal");
@@ -106,30 +109,29 @@ class JadwalController {
         require __DIR__ . '/../view/petugas/rekam-medis.php';
     }
 
-
     public function listJadwal() {
-    $database = new Database();
-    $db = $database->getConnection();
+        $database = new Database();
+        $db = $database->getConnection();
 
-    $dokter = new Dokter($db);
-    $dokterData = $dokter->getByUserId($_SESSION['user_id']);
-    $id_dokter = $dokterData['id']; // ambil ID saja, bukan seluruh array
+        $dokter = new Dokter($db);
+        $dokterData = $dokter->getByUserId($_SESSION['user_id']);
+        $id_dokter = $dokterData['id']; // ambil ID saja, bukan seluruh array
 
-    // Proses POST jika ada
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hari_kosong'])) {
-        $hariModel = new HariKosong($db);
-        $hariModel->id_dokter = $id_dokter;
-        $hariModel->simpanHariKosong($_POST['hari_kosong']);
+        // Proses POST jika ada
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hari_kosong'])) {
+            $hariModel = new HariKosong($db);
+            $hariModel->id_dokter = $id_dokter;
+            $hariModel->simpanHariKosong($_POST['hari_kosong']);
+        }
+
+        // Ambil jadwal
+        $jadwalModel = new JadwalKonsultasi($db);
+        $jadwalModel->id_dokter = $id_dokter;
+        $jadwal = $jadwalModel->getJadwal();
+
+        // Tampilkan view
+        require __DIR__ . '/../view/dokter/list-jadwal.php';
     }
-
-    // Ambil jadwal
-    $jadwalModel = new JadwalKonsultasi($db);
-    $jadwalModel->id_dokter = $id_dokter;
-    $jadwal = $jadwalModel->getJadwal();
-
-    // Tampilkan view
-    require __DIR__ . '/../view/dokter/list-jadwal.php';
-}
 
 
     public function listJadwalPetugas() {
@@ -169,16 +171,19 @@ class JadwalController {
             $id_dokter = $_POST['id_dokter'] ?? null;
             if ($id_dokter) {
                 $konsultasiModel->requestJadwal($id_pasien, $id_dokter);
-                echo "<script>alert('Permintaan konsultasi berhasil dikirim!');</script>";
+                $_SESSION['success_message'] = 'Permintaan konsultasi berhasil dikirim!';
+                header("Location: index.php?page=request-jadwal");
+                exit();
             }
-            header("Location: index.php?page=dashboard-pasien");
+
+            // header("Location: index.php?page=dashboard-pasien");
         }
 
         // Tampilkan daftar dokter
         $list_dokter = $dokterModel->readAll();
         require __DIR__ . '/../view/pasien/request-jadwal.php';
-
     }
+
     public function formBuatJadwal() {
         $db = (new Database())->getConnection();
 
@@ -193,7 +198,7 @@ class JadwalController {
         include __DIR__ . '/../view/petugas/form-req-jadwal.php';
     }
 
-    public function simpanJadwalLangsung() {
+    public function simpanJadwalLangsung(){
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $db = (new Database())->getConnection();
             $jadwalModel = new JadwalKonsultasi($db);
@@ -203,18 +208,41 @@ class JadwalController {
             $tanggal = $_POST['tanggal'];
             $jam = $_POST['jam'];
 
-            // Ambil nama pasien (optional)
             $pasienModel = new Pasien($db);
             $data_pasien = $pasienModel->readOne($id_pasien);
             $nama_pasien = $data_pasien['nama_lengkap'] ?? '';
 
-            // Simpan ke tabel jadwal_konsultasi
             $jadwalModel->buatJadwal($id_dokter, $id_pasien, $nama_pasien, $tanggal, $jam);
 
             $_SESSION['success'] = "Jadwal berhasil dibuat.";
-            header("Location: index.php?page=list-jadwal-petugas");
+
+            header("Location: index.php?page=list-jadwal-petugas&success=1");
+        exit;
+        }
+    }
+
+
+    public function jadwalPasien() {
+        startSession();
+        if (!isset($_SESSION['user_id'])) {
+            echo "Akses ditolak. Harap login.";
             exit;
         }
+
+        $db = (new Database())->getConnection();
+
+        // Ambil ID pasien dari user_id
+        $pasienModel = new Pasien($db);
+        $pasien = $pasienModel->getByUserId($_SESSION['user_id']);
+        if (!$pasien) {
+            echo "Pasien tidak ditemukan.";
+            exit;
+        }
+
+        $jadwalModel = new JadwalKonsultasi($db);
+        $dataJadwal = $jadwalModel->getByPasienId($pasien['id']);
+
+        include __DIR__ . '/../view/pasien/jadwal.php';
     }
 
     // public function listJadwalPetugas() {

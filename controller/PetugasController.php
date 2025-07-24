@@ -4,17 +4,17 @@ require_once __DIR__ . '/../autoload/autoloads.php';
 class PetugasController {
     public function registerPetugas() {
         require __DIR__ . '/../view/admin/create/petugas.php';
+        }
+
+        public function registerProcess() {
+        startSession();
+
+        $user_id = $_SESSION['register_user_id'] ?? null;
+
+    if (!$user_id) {
+        echo "Session user tidak ditemukan.";
+        exit;
     }
-
-    public function registerProcess() {
-    startSession();
-
-    $user_id = $_SESSION['register_user_id'] ?? null;
-
-if (!$user_id) {
-    echo "Session user tidak ditemukan.";
-    exit;
-}
 
     // Ambil data dari form
     $kontak = $_POST['kontak'] ?? '';
@@ -42,42 +42,50 @@ if (!$user_id) {
     }
 
     public function simpanPasienBaru() {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $username = $_POST['username'];
-            $password = $_POST['password'];
-            $nama_lengkap = $_POST['nama_lengkap'];
-            $nik = $_POST['nik'];
-            $alamat = $_POST['alamat'];
-            $tanggal_lahir = $_POST['tanggal_lahir'];
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $username = $_POST['username'];
+        $password = $_POST['password'];
+        $nama_lengkap = $_POST['nama'];
+        $nik = $_POST['nik'];
+        $alamat = $_POST['alamat'];
+        $tanggal_lahir = $_POST['tanggal_lahir'];
+        $jenis_kelamin = $_POST['jenis_kelamin'];
+        $agama = $_POST['agama'];
+        $status_perkawinan = $_POST['status_perkawinan'];
 
-            // 1. Simpan user (ke tabel users)
-            $user = new User();
-            $user->username = $username;
-            $user->password = $password;
-            $user->nama_lengkap = $nama_lengkap;
-            $user->role = 'pasien';
+        // 1. Simpan ke tabel users
+        $user = new User();
+        $user->username = $username;
+        $user->password = $password;
+        $user->nama_lengkap = $nama_lengkap;
+        $user->role = 'pasien';
 
-            if ($user->create()) {
-                $user_id = $user->id;
+        if ($user->create()) {
+            $user_id = $user->id;
 
-                // 2. Simpan pasien (ke tabel pasien)
-                $pasien = new Pasien(null); // karena construct-nya dari User
-                $pasien->user_id = $user_id;
-                $pasien->nik = $nik;
-                $pasien->alamat = $alamat;
-                $pasien->tanggal_lahir = $tanggal_lahir;
+            // 2. Simpan ke tabel pasien
+            $pasien = new Pasien(null);
+            $pasien->user_id = $user_id;
+            $pasien->nik = $nik;
+            $pasien->alamat = $alamat;
+            $pasien->tanggal_lahir = $tanggal_lahir;
+            $pasien->nama = $nama_lengkap;
+            $pasien->jenis_kelamin = $jenis_kelamin;
+            $pasien->agama = $agama;
+            $pasien->status_perkawinan = $status_perkawinan;
 
-                if ($pasien->create()) {
-                    echo "<script>alert('Pasien berhasil ditambahkan!'); window.location.href='index.php?page=pasien-list';</script>";
-                    return;
-                } else {
-                    echo "Gagal menyimpan data pasien.";
-                }
+            if ($pasien->create()) {
+                echo "<script>alert('Pasien berhasil ditambahkan!'); window.location.href='index.php?page=pasien-list';</script>";
+                return;
             } else {
-                echo "Gagal menyimpan data user.";
+                echo "Gagal menyimpan data pasien.";
             }
+        } else {
+            echo "Gagal menyimpan data user.";
         }
     }
+}
+
 
     public function listPasien() {
         $db = new Database();

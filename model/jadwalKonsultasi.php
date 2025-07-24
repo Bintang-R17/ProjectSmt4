@@ -183,32 +183,93 @@
     }
 
     public function readAllWithPembayaran() {
-    $query = "
-        SELECT 
-            jk.id AS jadwal_id,
-            u_pasien.nama_lengkap AS nama_pasien,
-            u_dokter.nama_lengkap AS nama_dokter,
-            d.spesialisasi,
-            jk.tanggal,
-            jk.jam,
-            jk.status,
-            pb.status AS status_pembayaran,
-            pb.metode_pembayaran,
-            pb.nominal
+        $query = "
+            SELECT 
+                jk.id AS jadwal_id,
+                u_pasien.nama_lengkap AS nama_pasien,
+                u_dokter.nama_lengkap AS nama_dokter,
+                d.spesialisasi,
+                jk.tanggal,
+                jk.jam,
+                jk.status,
+                pb.status AS status_pembayaran,
+                pb.metode_pembayaran,
+                pb.nominal
+            FROM jadwal_konsultasi jk
+            JOIN pasien p ON jk.id_pasien = p.id
+            JOIN users u_pasien ON p.user_id = u_pasien.id
+            JOIN dokter d ON jk.id_dokter = d.id
+            JOIN users u_dokter ON d.user_id = u_dokter.id
+            LEFT JOIN hasil_pemeriksaan hp ON hp.konsultasi_id = jk.id
+            LEFT JOIN pembayaran pb ON pb.hasil_pemeriksaan_id = hp.id
+            ORDER BY jk.tanggal DESC
+        ";
+
+        $result = $this->conn->query($query);
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
+    public function getByPasienId($pasien_id) {
+        $query = "
+            SELECT jk.*, d.spesialisasi, u.nama_lengkap AS nama_dokter
+            FROM jadwal_konsultasi jk
+            JOIN dokter d ON jk.id_dokter = d.id
+            JOIN users u ON d.user_id = u.id
+            WHERE jk.id_pasien = ?
+            ORDER BY jk.tanggal DESC, jk.jam DESC
+        ";
+
+        $stmt = $this->conn->prepare($query);
+        $stmt->bind_param("i", $pasien_id);
+        $stmt->execute();
+
+        return $stmt->get_result();
+    }
+
+    public function getRiwayatByPasien($id_user) {
+    // Ambil id_pasien berdasarkan id_user
+    $sqlPasien = "SELECT p.id AS id_pasien, u.nama_lengkap 
+              FROM pasien p
+              JOIN users u ON p.user_id = u.id
+              WHERE u.id = ?";
+    $stmtPasien = $this->conn->prepare($sqlPasien);
+    $stmtPasien->bind_param("s", $id_user);
+    $stmtPasien->execute();
+    $resultPasien = $stmtPasien->get_result();
+    $rowPasien = $resultPasien->fetch_assoc();
+
+    if (!$rowPasien) {
+        return ['data' => [], 'nama_lengkap' => '']; // Solusi error undefined key
+    }
+
+    $id_pasien = $rowPasien['id_pasien'];
+    $nama_lengkap = $rowPasien['nama_lengkap'];
+
+    // Ambil riwayat konsultasi + nama dokter
+    $sql = "SELECT jk.tanggal, jk.status, u_dokter.nama_lengkap AS nama_dokter, u_pasien.nama_lengkap AS nama_pasien
         FROM jadwal_konsultasi jk
-        JOIN pasien p ON jk.id_pasien = p.id
-        JOIN users u_pasien ON p.user_id = u_pasien.id
-        JOIN dokter d ON jk.id_dokter = d.id
-        JOIN users u_dokter ON d.user_id = u_dokter.id
-        LEFT JOIN hasil_pemeriksaan hp ON hp.konsultasi_id = jk.id
-        LEFT JOIN pembayaran pb ON pb.hasil_pemeriksaan_id = hp.id
-        ORDER BY jk.tanggal DESC
-    ";
+        LEFT JOIN dokter d ON jk.id_dokter = d.id
+        LEFT JOIN users u_dokter ON d.user_id = u_dokter.id
+        LEFT JOIN pasien p ON jk.id_pasien = p.id
+        LEFT JOIN users u_pasien ON p.user_id = u_pasien.id
+        WHERE jk.id_pasien = ?
+        ORDER BY jk.tanggal DESC";
 
-    $result = $this->conn->query($query);
-    return $result->fetch_all(MYSQLI_ASSOC);
+
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("s", $id_pasien);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    $data = [];
+    while ($row = $result->fetch_assoc()) {
+        $data[] = $row;
+    }
+
+    return [
+        'data' => $data,
+        'nama_lengkap' => $nama_lengkap
+    ];
 }
-
 
 }
 ?>

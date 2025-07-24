@@ -43,9 +43,6 @@ if (!$user_id) {
     } else {
         echo "Gagal menyimpan data dokter.";
     }
-}
-
-
-    
+}    
 }
 ?>

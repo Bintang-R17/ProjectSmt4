@@ -1,39 +1,5 @@
-<!DOCTYPE html>
-<html lang="id">
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Petugas - Jadwalkan Konsultasi</title>
-
-  <!-- Bootstrap & Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  <!-- jQuery UI CSS -->
-<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
-<!-- jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<!-- jQuery UI -->
-<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-<!-- Timepicker Addon -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css" />
-  <link rel="stylesheet" href="/../ProjectSmt4/assets/css/petugas.css">
-</head>
-
-<body>
-  <!-- SIDEBAR -->
-  <div class="sidebar petugas">
-    <h2><i class="fas fa-user-shield"></i> Dashboard Petugas</h2>
-    <ul>
-      <li><a href="index.php?page=dashboard-petugas"><i class="fas fa-home"></i> Dashboard</a></li>
-      <li><a href="index.php?page=list-pasien-petugas"><i class="fas fa-users"></i> Data Pasien</a></li>
-      <li><a href="index.php?page=list-jadwal-petugas"><i class="fas fa-calendar-alt"></i> Riwayat Penjadwalan</a></li>
-      <li><a href="index.php?page=logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
-    </ul>
-  </div>
+    <?php include __DIR__ . '/../partials/layout.php' ?>
 
   <!-- MAIN CONTENT -->
   <div class="main-content">
@@ -53,26 +19,26 @@
           $hariList = array_column($hariKosong, 'hari');
           $hariKosongJSON = json_encode($hariList);
           ?>
-          <form method="POST" class="form-box shadow-sm p-4 mb-4 bg-white rounded" id="<?= $form_id ?>">
-            <p><strong>Pasien:</strong> <?= htmlspecialchars($r['nama_pasien']) ?></p>
-            <p><strong>Dokter:</strong> <?= htmlspecialchars($r['nama_dokter']) ?></p>
+          <form method="POST" class="form-box shadow-sm p-4 mb-4 bg-white rounded" id="<?= $form_id ?>" onsubmit="return validateForm('<?= $form_id ?>')">
+              <p><strong>Pasien:</strong> <?= htmlspecialchars($r['nama_pasien']) ?></p>
+              <p><strong>Dokter:</strong> <?= htmlspecialchars($r['nama_dokter']) ?></p>
 
-            <input type="hidden" name="id_konsultasi" value="<?= $r['id'] ?>">
+              <input type="hidden" name="id_konsultasi" value="<?= $r['id'] ?>">
 
-            <div class="mb-3">
-              <label for="<?= $tanggal_id ?>" class="form-label">Tanggal:</label>
-              <input type="text" name="tanggal" id="<?= $tanggal_id ?>" class="form-control flatpickr-input" 
-                     data-hari-kosong='<?= $hariKosongJSON ?>' required>
-            </div>
+              <div class="mb-3">
+                  <label for="<?= $tanggal_id ?>" class="form-label">Tanggal:</label>
+                  <input type="text" name="tanggal" id="<?= $tanggal_id ?>" class="form-control flatpickr-input" 
+                        data-hari-kosong='<?= $hariKosongJSON ?>' required>
+              </div>
 
-            <div class="mb-3">
-              <label for="jam" class="form-label">Jam:</label>
-              <input type="text" id="jam_konsultasi" class="form-control" name="jam" />
-            </div>
+              <div class="mb-3">
+                  <label for="jam_konsultasi" class="form-label">Jam:</label>
+                  <input type="text" id="jam_konsultasi" class="form-control" name="jam" required />
+              </div>
 
-            <p><small class="text-muted">Hari kosong dokter: <?= implode(", ", $hariList) ?></small></p>
+              <p><small class="text-muted">Hari kosong dokter: <?= implode(", ", $hariList) ?></small></p>
 
-            <button type="submit" class="btn btn-success">Jadwalkan</button>
+              <button type="submit" class="btn btn-success">Jadwalkan</button>
           </form>
         <?php endforeach; ?>
       <?php endif; ?>
@@ -80,7 +46,6 @@
   </div>
 
   <!-- JS Libraries -->
-  <!-- Bootstrap -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- Flatpickr JS -->
@@ -115,6 +80,23 @@
       oneLine: true
     });
   });
+  function validateForm(formId) {
+    const form = document.getElementById(formId);
+    const tanggal = form.querySelector('[name="tanggal"]').value.trim();
+    const jam = form.querySelector('[name="jam"]').value.trim();
+
+    if (tanggal === '' || jam === '') {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Form Belum Lengkap',
+        text: 'Harap isi semua bidang sebelum mengirim jadwal.',
+        confirmButtonText: 'Oke'
+      });
+      return false; // mencegah pengiriman form
+    }
+
+    return true; // lanjutkan pengiriman form
+  }
   </script>
   
 </body>

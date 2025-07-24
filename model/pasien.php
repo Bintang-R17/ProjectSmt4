@@ -8,32 +8,41 @@ class Pasien extends User {
     public $id;
     public $user_id;
     public $nik;
+    public  $nama;
+    public $jenis_kelamin;
+    public $agama;
+    public $status_perkawinan;
     public $alamat;
     public $tanggal_lahir;
 
     public function __construct($db) {
-    parent::__construct(); // 
+    User::__construct(); // 
     }
 
     // CREATE
     public function create() {
-        $query = "INSERT INTO " . $this->table_name . " 
-                  SET user_id=?, nik=?, alamat=?, tanggal_lahir=?";
-        
-        $stmt = $this->conn->prepare($query);
-        $stmt->bind_param("isss", 
-            $this->user_id, 
-            $this->nik, 
-            $this->alamat, 
-            $this->tanggal_lahir
-        );
+    $query = "INSERT INTO " . $this->table_name . " 
+              SET user_id=?, nik=?, alamat=?, tanggal_lahir=?, nama=?, jenis_kelamin=?, agama=?, status_perkawinan=?";
+    
+    $stmt = $this->conn->prepare($query);
+    $stmt->bind_param("isssssss", 
+        $this->user_id, 
+        $this->nik, 
+        $this->alamat, 
+        $this->tanggal_lahir,
+        $this->nama,
+        $this->jenis_kelamin,
+        $this->agama,
+        $this->status_perkawinan
+    );
 
-        if($stmt->execute()) {
-            $this->id = $this->conn->insert_id;
-            return true;
-        }
-        return false;
+    if($stmt->execute()) {
+        $this->id = $this->conn->insert_id;
+        return true;
     }
+    return false;
+}
+
 
     // READ ALL
     public function readAll() {
@@ -56,6 +65,21 @@ class Pasien extends User {
         $stmt->execute();
         $result = $stmt->get_result();
         return $result->fetch_assoc(); // return array
+    }
+
+    public function getById($id) {
+        $query = "SELECT * FROM " . $this->table_name . " WHERE id = ? LIMIT 1";
+        $stmt = $this->conn->prepare($query);
+        if (!$stmt) {
+            echo "Prepare failed: " . $this->conn->error;
+            return null;
+        }
+
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        return $result->fetch_assoc();
     }
 
 
@@ -96,15 +120,17 @@ class Pasien extends User {
         $row = $result->fetch_assoc();
         
         if($row) {
+            // Set properti opsional
             $this->id = $row['id'];
             $this->user_id = $row['user_id'];
             $this->nik = $row['nik'];
             $this->alamat = $row['alamat'];
             $this->tanggal_lahir = $row['tanggal_lahir'];
-            return true;
+            return $row; // 
         }
         return false;
     }
+
 
     // GET BY NIK
     public function getByNik($nik) {

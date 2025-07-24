@@ -49,7 +49,7 @@ class DokterController {
     }
 
 
-    public function listHasilLabPasien($user_id) {
+    public function listHasilLabPasien($id) {
 
         // Koneksi ke database
         $database = new Database();
@@ -57,11 +57,11 @@ class DokterController {
 
         // Ambil info pasien (opsional untuk ditampilkan di atas)
         $pasienModel = new Pasien($db);
-        $pasien = $pasienModel->getByUserId($user_id); // kamu bisa sesuaikan method-nya
+        $pasien = $pasienModel->getByUserId($id); // kamu bisa sesuaikan method-nya
 
         // Ambil semua hasil lab + parameter
         $labDAO = new LabResultsDAO($db);
-        $labData = $labDAO->getAllLabResultsWithParameters($user_id); // method ini kamu sudah punya atau bisa copy dari jawaban sebelumnya
+        $labData = $labDAO->getAllLabResultsWithParameters($id); // method ini kamu sudah punya atau bisa copy dari jawaban sebelumnya
 
         // Kirim ke view
         require __DIR__ . '/../view/dokter/detail-pasien.php';
@@ -75,12 +75,21 @@ class DokterController {
         $pasienModel = new Pasien($db);
 
         // Ambil hasil lab dengan join (via model)
-        $labData = $pasienModel->getLabDetailsWithParametersByUserId($user_id);
-
-        // Ambil data pasien untuk header (opsional)
-        $pasienData = $pasienModel->getByUserId($user_id) ? $pasienModel : null;
+        $pasienData= $pasienModel->getById($user_id);
+        
+        $labDAO = new LabResultsDAO($db);
+        $pasienData = $labDAO->getAllLabResultsWithParameters($id); 
 
         require __DIR__ . '/../view/dokter/detail-pasien.php';
     }
+
+    public function tampilFormRequest() {
+        $db = (new Database())->getConnection();
+        $dokterModel = new Dokter($db);
+        $dokters = $dokterModel->readAll();
+        
+        include __DIR__ . '/../view/pasien/request-jadwal.php';
+    }
+
 }
 ?>

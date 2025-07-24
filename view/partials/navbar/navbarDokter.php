@@ -1,44 +1,32 @@
- <!-- Sidebar -->
-    <nav class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <h4><i class="fas fa-user-md"></i> <span>Medical System</span></h4>
-        </div>
-        <ul class="nav flex-column">
-            <li class="nav-item">
-                <a class="nav-link active" href="#dashboard">
-                    <i class="fas fa-tachometer-alt"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#jadwal">
-                    <i class="fas fa-calendar-alt"></i>
-                    <span>Jadwal Konsultasi</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#konsultasi">
-                    <i class="fas fa-comments"></i>
-                    <span>Konsultasi</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#rekam-medis">
-                    <i class="fas fa-file-medical"></i>
-                    <span>Rekam Medis</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#lab">
-                    <i class="fas fa-flask"></i>
-                    <span>Hasil Lab</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#rekomendasi">
-                    <i class="fas fa-robot"></i>
-                    <span>AI Rekomendasi</span>
-                </a>
-            </li>
-        </ul>
-    </nav>
+<div id="sidebar" class="sidebar universal-sidebar">
+  <h2 class="logo-heading" id="logoToggle" style="cursor: pointer;">
+    <img src="assets/img/logo.png" alt="Logo">
+    <span>OneClick</span>
+  </h2>
+  <ul>
+    <li data-tooltip="Dashboard">
+      <a href="index.php?page=dashboard-dokter" class="sidebar-link">
+        <i class="fas fa-home"></i>
+        <span>Dashboard</span>
+      </a>
+    </li>
+    <li data-tooltip="Pasien">
+      <a href="index.php?page=manage-pasien" class="sidebar-link">
+        <i class="fas fa-users"></i>
+        <span>Daftar Pasien</span>
+      </a>
+    </li>
+    <li data-tooltip="Jadwal Konsultasi">
+      <a href="index.php?page=list-jadwal" class="sidebar-link">
+        <i class="fas fa-calendar-check"></i>
+        <span>Jadwal Konsultasi</span>
+      </a>
+    </li>
+    <li data-tooltip="Logout">
+      <a href="index.php?page=logout" class="sidebar-link" onclick="return confirm('Yakin ingin logout?')">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </li>
+  </ul>
+</div>

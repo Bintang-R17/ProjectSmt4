@@ -1,14 +1,23 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Riwayat Hasil Lab Saya</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-</head>
-<body class="bg-light">
+<?php include __DIR__ . '/../partials/layout.php' ?>
+<header class="navbar navbar-pasien">
+  <div class="welcome">
+    <h1>Hasil Lab</h1>
+  </div>
+  <div class="profile">
+    <i class="fas fa-bell"></i>
+    <div class="dropdown">
+      <i class="fas fa-user-circle"></i> Pasien
+      <div class="dropdown-content">
+        <a href="#">Profil</a>
+        <a href="#">Pengaturan</a>
+        <a href="index.php?page=logout">Logout</a>
+      </div>
+    </div>
+  </div>
+</header>
 
-<div class="container py-4">
+<div class="main-content">
+  <div class="card p-4">
     <h2 class="mb-4">Riwayat Hasil Lab Saya</h2>
 
     <?php
@@ -17,15 +26,15 @@
         $isNewLab = $currentLabId !== $row['hasil_lab_id'];
         if ($isNewLab):
             if ($index !== 0) {
-                echo '</tbody></table><hr>';
+                echo '</tbody></table><hr class="table-divider">';
             }
             $currentLabId = $row['hasil_lab_id'];
     ?>
         <h4 class="mt-4"><?= htmlspecialchars($row['jenis_pemeriksaan']) ?> - <?= $row['tanggal'] ?></h4>
-        <p><strong>Catatan:</strong> <?= htmlspecialchars($row['catatan']) ?></p>
+        <p class="lab-note"><strong>Catatan:</strong> <?= htmlspecialchars($row['catatan']) ?></p>
         <div class="table-responsive">
-            <table class="table table-bordered table-striped">
-                <thead class="table-secondary">
+            <table class="rekam-medis-table">
+                <thead>
                     <tr>
                         <th>Parameter</th>
                         <th>Nilai</th>
@@ -47,10 +56,8 @@
         </tbody></table>
     <?php endif; ?>
 
-    <a href="index.php?page=dashboard-pasien" class="btn btn-secondary mt-4">
-        <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+    <a href="index.php?page=dashboard-pasien" class="btn-back">
+      <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
     </a>
+  </div>
 </div>
-
-</body>
-</html>

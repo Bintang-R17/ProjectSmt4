@@ -1,153 +1,317 @@
-<?php
-// Simulasi data jika tidak pakai koneksi database
-$jadwal_hari_ini = 3;
-$total_pasien = 45;
-$rekam_medis_bulan_ini = 20;
-$hasil_lab_baru = 7;
-?>
-<!DOCTYPE html>
-<html lang="id">
+<?php include __DIR__ . '/../partials/layout.php' ?>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Dokter</title>
+<!-- Custom CSS untuk Dashboard -->
+<style>
+/* Perbaikan Layout Stats Cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="/projectsmt4/assets/css/dashboard.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+.stats .card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-  <!-- Custom SPK Chart Styling -->
-  <style>
-    .chart-section .card h4,
-    .chart-section .card ul,
-    .chart-section .card .alert,
-    .chart-section .card h6 {
-      color: #222 !important;
-    }
+.stats .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
 
-    .chart-section .card {
-      background: #fff;
-    }
+/* Perbaikan Chart Section */
+.chart-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
 
-    .chart-section .card .alert-info {
-      background: #eaf6fb !important;
-      color: #222 !important;
-    }
-  </style>
-</head>
+.row-chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 25px;
+}
 
-<body class="dokter">
+.chart-container {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 1px solid #f0f0f0;
+  transition: box-shadow 0.3s ease;
+}
 
-  <!-- Sidebar -->
-  <div class="sidebar dokter">
-    <h2><i class="fas fa-user-md"></i> Menu</h2>
-    <ul>
-      <li><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
-      <li><a href="index.php?page=list-pasien"><i class="fas fa-users"></i> Daftar Pasien</a></li>
-      <li><a href="index.php?page=list-jadwal"><i class="fas fa-calendar-alt"></i> Jadwal Konsultasi</a></li>
-      <li><a href="index.php?page=logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
-    </ul>
-  </div>
+.chart-container:hover {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.chart-container h3 {
+  margin: 0 0 8px 0;
+  color: #374151;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-container p {
+  margin: 0 0 20px 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.full-width-chart {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 1px solid #f0f0f0;
+}
+
+.full-width-chart h3 {
+  margin: 0 0 8px 0;
+  color: #374151;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.full-width-chart p {
+  margin: 0 0 20px 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.full-width-chart .chart-wrapper {
+  height: 350px;
+}
+
+/* Activity Feed */
+.activity-section {
+  margin-top: 30px;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.activity-list {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 1px solid #f0f0f0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.activity-icon.consult {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.activity-icon.patient {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+}
+
+.activity-icon.record {
+  background: rgba(250, 204, 21, 0.1);
+  color: #facc15;
+}
+
+.activity-content h4 {
+  margin: 0 0 4px 0;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+.activity-content p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.quick-stats {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 1px solid #f0f0f0;
+}
+
+.quick-stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.quick-stat-item:last-child {
+  border-bottom: none;
+}
+
+.quick-stat-item span:first-child {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.quick-stat-item span:last-child {
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .row-chart {
+    grid-template-columns: 1fr;
+  }
+  
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-container, .full-width-chart {
+    padding: 15px;
+  }
+  
+  .chart-wrapper {
+    height: 250px;
+  }
+  
+  .full-width-chart .chart-wrapper {
+    height: 300px;
+  }
+}
+</style>
 
   <!-- Main Content -->
   <div class="main-content">
+    <div class="container-page">
 
-    <!-- Header -->
-    <header class="navbar navbar-dokter">
-      <div class="welcome">
-        <h1><i class="fas fa-stethoscope"></i> Dashboard</h1>
+      <!-- Header -->
+      <div class="navbar navbar-admin p-4">
+        <div class="welcome">
+          <h1><i class=""></i> Dashboard</h1>
+          <p class="text-muted">Statistik dan aktivitas dokter hari ini</p>
+        </div>
       </div>
-      <div class="profile">
-        <i class="fas fa-bell"></i>
-        <div class="dropdown">
-          <i class="fas fa-user-circle"></i> Dokter
-          <div class="dropdown-content">
-            <a href="#">Profil</a>
-            <a href="#">Pengaturan</a>
-            <a href="index.php?page=logout">Logout</a>
+
+      <!-- Statistik Ringkas -->
+      <section class="stats">
+        <div class="card yellow">
+          <h3><i class="fas fa-calendar-check"></i> Jadwal Hari Ini</h3>
+          <p><?= $jadwal_hari_ini ?> Konsultasi</p>
+        </div>
+        <div class="card yellow">
+          <h3><i class="fas fa-user-injured"></i> Total Pasien</h3>
+          <p><?= $total_pasien ?> Pasien</p>
+        </div>
+        <div class="card yellow">
+          <h3><i class="fas fa-file-medical"></i> Rekam Medis Bulan Ini</h3>
+          <p><?= $rekam_medis_bulan_ini ?> Entry</p>
+        </div>
+      </section>
+
+      <!-- Grafik -->
+      <section class="chart-section">
+        <div class="row-chart">
+          <!-- Bar Chart -->
+          <div class="chart-container">
+            <h3><i class="fas fa-chart-bar"></i> Statistik Konsultasi</h3>
+            <p>Jumlah konsultasi, pasien, dan rekam medis terbaru</p>
+            <div class="chart-wrapper">
+              <canvas id="dokterChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Doughnut Chart -->
+          <!-- <div class="chart-container">
+            <h3><i class="fas fa-chart-pie"></i> Komposisi Data</h3>
+            <p>Distribusi data konsultasi, pasien, dan rekam medis</p>
+            <div class="chart-wrapper">
+              <canvas id="spkChart"></canvas>
+            </div>
+          </div> -->
+          <div class="full-width-chart">
+            <h3><i class="fas fa-chart-line"></i> Prediksi Beban Kerja Mingguan</h3>
+            <p>Grafik proyeksi beban konsultasi berdasarkan tren</p>
+            <div class="chart-wrapper">
+              <canvas id="spkLineChart"></canvas>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
 
-    <!-- Statistik -->
-    <section class="stats">
-      <div class="card blue">
-        <h3><i class="fas fa-calendar-check"></i> Jadwal Hari Ini</h3>
-        <p><?= $jadwal_hari_ini ?> Konsultasi</p>
-      </div>
-      <div class="card green">
-        <h3><i class="fas fa-user-injured"></i> Total Pasien</h3>
-        <p><?= $total_pasien ?> Pasien</p>
-      </div>
-      <div class="card yellow">
-        <h3><i class="fas fa-file-medical"></i> Rekam Medis Bulan Ini</h3>
-        <p><?= $rekam_medis_bulan_ini ?> Entry</p>
-      </div>
-    </section>
+        <!-- Line Chart -->
+      </section>
 
-    <!-- Grafik Statistik & SPK: Semua dalam 1 Card -->
-    <section class="chart-section my-4">
-      <div class="card p-4">
-        <h4 class="mb-3"><i class="fas fa-chart-bar"></i> Statistik & SPK Dokter</h4>
-        <!-- Grafik Bar -->
-        <div style="height:220px; margin-bottom:32px;">
-          <canvas id="dokterChart" style="max-height:200px;"></canvas>
-        </div>
-        <!-- Grafik Donut -->
-        <div style="height:160px; margin-bottom:32px;">
-          <canvas id="spkChart" style="max-height:140px;"></canvas>
-        </div>
-        <div class="mt-2 mb-4">
-          <div class="alert alert-info mt-2 p-2 small">
-            <i class="fas fa-lightbulb "></i> Rekomendasi: Fokus pada <b>Jadwal Padat</b> dan <b>Pasien Banyak</b> untuk pelayanan optimal!
-          </div> br
-        </div>
-        <!-- Grafik Line -->
-        <div class="mt-2">
-          <h6 class="fw-bold mb-2">Prediksi Beban Kerja Mingguan</h6> 
-          <p class="small mb-0">Grafik ini memproyeksikan tren beban kerja dokter berdasarkan data simulasi minggu ini.</p>
-        </div>
-        <div style="height:160px; margin-bottom:16px;">
-          <canvas id="spkLineChart" style="max-height:140px;"></canvas>
-        </div>
-      </div>
-    </section>
-
-  </div> <!-- end main-content -->
-
-  <!-- Chart.js -->
+    </div>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-  <!-- Script Chart -->
   <script>
-    // --- LOGIKA SPK FRONTEND ---
-    // Batasan logika SPK
-    const BATAS_PADAT = 5; // >5 konsultasi = padat
-    const BATAS_BANYAK = 30; // >30 pasien = banyak
-    const BATAS_REKAM_TINGGI = 15; // >15 entry = tinggi
+    const batasPadat = 5;
+    const batasPasien = 30;
+    const batasRekam = 15;
 
-    // Tentukan status SPK
-    let statusPadat = <?= $jadwal_hari_ini ?> > BATAS_PADAT ? 'Padat' : 'Normal';
-    let statusBanyak = <?= $total_pasien ?> > BATAS_BANYAK ? 'Banyak' : 'Sedang';
-    let statusRekam = <?= $rekam_medis_bulan_ini ?> > BATAS_REKAM_TINGGI ? 'Tinggi' : 'Rendah';
+    const statusPadat = <?= $jadwal_hari_ini ?> > batasPadat ? 'Padat' : 'Normal';
+    const statusPasien = <?= $total_pasien ?> > batasPasien ? 'Banyak' : 'Sedang';
+    const statusRekam = <?= $rekam_medis_bulan_ini ?> > batasRekam ? 'Tinggi' : 'Rendah';
 
-    // Chart: Dokter Statistik
-    const dokterChart = new Chart(document.getElementById('dokterChart').getContext('2d'), {
+    // Bar Chart
+    new Chart(document.getElementById('dokterChart').getContext('2d'), {
       type: 'bar',
       data: {
-        labels: ['Jadwal Hari Ini', 'Total Pasien', 'Rekam Medis Bulan Ini'],
+        labels: ['Total Pasien','Jadwal Hari Ini', 'Pasien Rujuk'],
         datasets: [{
           label: 'Jumlah',
           data: [<?= $jadwal_hari_ini ?>, <?= $total_pasien ?>, <?= $rekam_medis_bulan_ini ?>],
           backgroundColor: [
             statusPadat === 'Padat' ? '#ef4444' : '#3b82f6',
-            statusBanyak === 'Banyak' ? '#f59e42' : '#22c55e',
+            statusPasien === 'Banyak' ? '#f59e42' : '#22c55e',
             statusRekam === 'Tinggi' ? '#facc15' : '#10b981'
           ],
-          borderRadius: 8,
-          maxBarThickness: 40
+          borderRadius: 8
         }]
       },
       options: {
@@ -158,50 +322,46 @@ $hasil_lab_baru = 7;
       }
     });
 
-    // Chart: SPK Donut
-    const total = <?= $jadwal_hari_ini ?> + <?= $total_pasien ?> + <?= $rekam_medis_bulan_ini ?>;
-    const spkChart = new Chart(document.getElementById('spkChart').getContext('2d'), {
-      type: 'doughnut',
-      data: {
-        labels: [
-          `Jadwal ${statusPadat}`,
-          `Pasien ${statusBanyak}`,
-          `Rekam Medis ${statusRekam}`
-        ],
-        datasets: [{
-          data: [
-            Math.round(<?= $jadwal_hari_ini ?> / total * 100),
-            Math.round(<?= $total_pasien ?> / total * 100),
-            Math.round(<?= $rekam_medis_bulan_ini ?> / total * 100)
-          ],
-          backgroundColor: [
-            statusPadat === 'Padat' ? '#ef4444' : '#3b82f6',
-            statusBanyak === 'Banyak' ? '#f59e42' : '#22c55e',
-            statusRekam === 'Tinggi' ? '#facc15' : '#10b981'
-          ]
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { position: 'bottom' },
-          tooltip: {
-            callbacks: {
-              label: context => `${context.label}: ${context.parsed}%`
-            }
-          }
-        }
-      }
-    });
+    // Doughnut Chart
+    // new Chart(document.getElementById('spkChart').getContext('2d'), {
+    //   type: 'doughnut',
+    //   data: {
+    //     labels: [
+    //       `Kinerja Petugas ${statusPadat}`,
+    //       `Kinerja Sistem ${statusPasien}`,
+    //       `Kinerja Dokter ${statusRekam}`
+    //     ],
+    //     datasets: [{
+    //       data: [
+    //         Math.round(<?= $jadwal_hari_ini ?> / <?= $total ?> * 100),
+    //         Math.round(<?= $total_pasien ?> / <?= $total ?> * 100),
+    //         Math.round(<?= $rekam_medis_bulan_ini ?> / <?= $total ?> * 100)
+    //       ],
+    //       backgroundColor: ['#3b82f6', '#22c55e', '#facc15'],
+    //       borderWidth: 0,
+    //       cutout: '65%'
+    //     }]
+    //   },
+    //   options: {
+    //     responsive: true,
+    //     maintainAspectRatio: false,
+    //     plugins: {
+    //       legend: { position: 'bottom' },
+    //       tooltip: {
+    //         callbacks: {
+    //           label: ctx => `${ctx.label}: ${ctx.parsed}%`
+    //         }
+    //       }
+    //     }
+    //   }
+    // });
 
-    // Chart: SPK Line (Prediksi Mingguan)
+    // Line Chart
     const hariIni = new Date().getDay();
     const hariIndex = hariIni === 0 ? 6 : hariIni - 1;
-    // Simulasi prediksi: jika padat, tren naik, jika normal tren datar
-    let base = statusPadat === 'Padat' ? 4 : 2;
-    let trend = statusPadat === 'Padat' ? [base, base+1, base+2, base+3, base+2, base+1, base] : [base, base, base+1, base, base, base, base];
-    const spkLineChart = new Chart(document.getElementById('spkLineChart').getContext('2d'), {
+    const trend = statusPadat === 'Padat' ? [4, 5, 6, 7, 6, 5, 4] : [2, 2, 3, 2, 2, 2, 2];
+
+    new Chart(document.getElementById('spkLineChart').getContext('2d'), {
       type: 'line',
       data: {
         labels: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'],
@@ -211,8 +371,11 @@ $hasil_lab_baru = 7;
           borderColor: '#3b82f6',
           backgroundColor: 'rgba(59,130,246,0.1)',
           tension: 0.4,
-          pointRadius: Array(7).fill(4).map((v,i)=>i===hariIndex?7:v),
-          pointBackgroundColor: Array(7).fill('#3b82f6').map((v,i)=>i===hariIndex?'#ef4444':v)
+          fill: true,
+          pointRadius: Array(7).fill(6).map((v, i) => i === hariIndex ? 8 : v),
+          pointBackgroundColor: Array(7).fill('#3b82f6').map((v, i) => i === hariIndex ? '#ef4444' : v),
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 2
         }]
       },
       options: {
@@ -222,17 +385,89 @@ $hasil_lab_baru = 7;
           legend: { display: false },
           tooltip: {
             callbacks: {
-              label: context => {
-                let label = `Prediksi: ${context.parsed.y} konsultasi`;
-                if (context.dataIndex === hariIndex) label += ' (Hari Ini)';
-                return label;
-              }
+              label: ctx => `Prediksi: ${ctx.parsed.y} konsultasi${ctx.dataIndex === hariIndex ? ' (Hari Ini)' : ''}`
             }
           }
         },
-        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        scales: { 
+          y: { 
+            beginAtZero: true, 
+            ticks: { stepSize: 1 },
+            grid: { color: 'rgba(0,0,0,0.1)' }
+          },
+          x: {
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    // Progress Chart
+    new Chart(document.getElementById('progressChart').getContext('2d'), {
+      type: 'radar',
+      data: {
+        labels: ['Konsultasi', 'Pasien Baru', 'Rekam Medis', 'Follow Up', 'Diagnosis', 'Treatment'],
+        datasets: [{
+          label: 'Target',
+          data: [80, 70, 90, 60, 85, 75],
+          borderColor: 'rgba(59, 130, 246, 0.3)',
+          backgroundColor: 'rgba(59, 130, 246, 0.1)',
+          pointBackgroundColor: 'rgba(59, 130, 246, 0.3)',
+          pointBorderColor: '#3b82f6',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: '#3b82f6'
+        }, {
+          label: 'Pencapaian',
+          data: [
+            Math.min(<?= $jadwal_hari_ini ?> * 10, 100),
+            Math.min(<?= $total_pasien ?> * 2, 100),
+            Math.min(<?= $rekam_medis_bulan_ini ?> * 5, 100),
+            Math.min(<?= $jadwal_hari_ini ?> * 8, 100),
+            Math.min(<?= $rekam_medis_bulan_ini ?> * 6, 100),
+            Math.min(<?= $total_pasien ?> * 3, 100)
+          ],
+          borderColor: '#22c55e',
+          backgroundColor: 'rgba(34, 197, 94, 0.2)',
+          pointBackgroundColor: '#22c55e',
+          pointBorderColor: '#fff',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: '#22c55e'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        elements: {
+          line: {
+            borderWidth: 3
+          }
+        },
+        scales: {
+          r: {
+            angleLines: {
+              display: false
+            },
+            suggestedMin: 0,
+            suggestedMax: 100,
+            grid: {
+              color: 'rgba(0,0,0,0.1)'
+            },
+            pointLabels: {
+              color: '#374151',
+              font: {
+                size: 12
+              }
+            },
+            ticks: {
+              display: false
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
       }
     });
   </script>
-</body>
-</html>

@@ -29,10 +29,12 @@ class Dokter extends User {
 
     /** READ semua data dokter + info user */
     public function readAll() {
-        $query = "SELECT d.*, u.username, u.nama_lengkap 
-                  FROM {$this->table_name} d
-                  LEFT JOIN users u ON d.user_id = u.id 
-                  ORDER BY d.id DESC";
+        $query = "SELECT d.id AS dokter_id, d.spesialisasi, u.nama_lengkap 
+                FROM dokter d
+                JOIN users u ON d.user_id = u.id
+                WHERE u.role = 'dokter'
+                ORDER BY u.nama_lengkap ASC";
+                
         return $this->conn->query($query);
     }
 

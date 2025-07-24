@@ -1,48 +1,45 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Riwayat Rekam Medis</title>
-    <style>
-        table { border-collapse: collapse; width: 100%; }
-        table, th, td { border: 1px solid #ccc; }
-        th, td { padding: 8px; text-align: left; }
-    </style>
-</head>
-<body>
-    <h2>Riwayat Rekam Medis</h2>
+  <?php include __DIR__ . '/../partials/layout.php' ?>
 
+  <div class="main-content">
+    <header class="navbar navbar-pasien">
+      <div class="welcome">
+        <h1>Riwayat Rekam Medis</h1>
+      </div>
+    </header>
     <?php if (empty($rekamMedis)): ?>
-        <p>Belum ada data rekam medis.</p>
+      <div class="no-data">
+        <i class="fas fa-info-circle"></i> Belum ada data rekam medis.
+      </div>
     <?php else: ?>
-        <table>
-            <thead>
-                <tr>
-                    <th>Tanggal</th>
-                    <th>Jam</th>
-                    <th>Pasien</th>
-                    <th>Keluhan</th>
-                    <th>Diagnosa</th>
-                    <th>Tindakan</th>
-                    <th>Obat</th>
-                    <th>Dosis</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($rekamMedis as $data): ?>
-                    <tr>
-                        <td><?= isset($data['tanggal']) ? htmlspecialchars($data['tanggal']) : '-' ?></td>
-                        <td><?= isset($data['jam']) ? htmlspecialchars($data['jam']) : '-' ?></td>
-                        <td><?= isset($data['nama_pasien']) ? htmlspecialchars($data['nama_pasien']) : '-' ?></td>
-                        <td><?= isset($data['keluhan']) ? htmlspecialchars($data['keluhan']) : '-' ?></td>
-                        <td><?= isset($data['diagnosa']) ? htmlspecialchars($data['diagnosa']) : '-' ?></td>
-                        <td><?= isset($data['tindakan']) ? htmlspecialchars($data['tindakan']) : '-' ?></td>
-                        <td><?= isset($data['obat']) ? htmlspecialchars($data['obat']) : '-' ?></td>
-                        <td><?= isset($data['dosis']) ? htmlspecialchars($data['dosis']) : '-' ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
+      <div class="table-responsive">
+        <table class="rekam-medis-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Jam</th>
+              <th>Pasien</th>
+              <th>Keluhan</th>
+              <th>Diagnosa</th>
+              <th>Tindakan</th>
+              <th>Obat</th>
+              <th>Dosis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($rekamMedis as $data): ?>
+              <tr>
+                <td><?= htmlspecialchars($data['tanggal'] ?? '-') ?></td>
+                <td><?= htmlspecialchars($data['jam'] ?? '-') ?></td>
+                <td><?= htmlspecialchars($data['nama_pasien'] ?? '-') ?></td>
+                <td><?= htmlspecialchars($data['keluhan'] ?? '-') ?></td>
+                <td><?= htmlspecialchars($data['diagnosa'] ?? '-') ?></td>
+                <td><?= htmlspecialchars($data['tindakan'] ?? '-') ?></td>
+                <td><?= htmlspecialchars($data['obat'] ?? '-') ?></td>
+                <td><?= htmlspecialchars($data['dosis'] ?? '-') ?></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
         </table>
+      </div>
     <?php endif; ?>
-</body>
-</html>
+  </div>

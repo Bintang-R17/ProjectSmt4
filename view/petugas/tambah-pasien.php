@@ -1,30 +1,5 @@
-<!DOCTYPE html>
-<html lang="id">
+  <?php include __DIR__ . '/../partials/layout.php' ?>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tambah Pasien Baru</title>
-
-  <!-- Bootstrap & Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="/../ProjectSmt4/assets/css/petugas.css">
-  <style></style>
-</head>
-
-<body>
-  <!-- SIDEBAR -->
-  <div class="sidebar petugas">
-    <h2><i class="fas fa-user-shield"></i> Dashboard Petugas</h2>
-    <ul>
-      <li><a href="index.php?page=dashboard-petugas"><i class="fas fa-home"></i> Dashboard</a></li>
-      <li><a href="index.php?page=list-pasien-petugas"><i class="fas fa-users"></i> Data Pasien</a></li>
-      <li><a href="index.php?page=list-jadwal-petugas"><i class="fas fa-calendar-alt"></i> Riwayat Penjadwalan</a></li>
-      <li><a href="index.php?page=logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
-    </ul>
-  </div>
   <!-- MAIN CONTENT -->
   <div class="main-content">
     <div class="navbar navbar-admin">
@@ -36,35 +11,61 @@
 
     <div class="form-container">
       <h4>Form Tambah Pasien Baru</h4>
+      <div class="list-pasien-header">
+        <form method="POST" action="index.php?page=process-ocr" enctype="multipart/form-data" class="form-ocr-container">
+          <div class="form-group">
+            <input type="file" name="ktp_image" accept="image/*" required>
+          </div>
+          <button type="submit">Scan KTP</button>
+        </form>
+        </div>
       <form method="POST" action="index.php?page=proses-tambah-pasien">
         <div class="mb-3">
-          <label class="form-label">Nama Lengkap</label>
-          <input type="text" name="nama_lengkap" class="form-control" required />
+          <label class="form-label">Nama</label>
+          <input type="text" name="nama" class="form-control" value="<?= htmlspecialchars($data['nama'] ?? '') ?>" required />
         </div>
-
         <div class="mb-3">
           <label class="form-label">Username (akun login pasien)</label>
-          <input type="text" name="username" class="form-control" required />
+          <div class="input-group">
+            <input type="text" name="username" id="username" class="form-control" required />
+            <button type="button" onclick="generateCredentials()" class="btn btn-outline-secondary">Generate</button>
+          </div>
         </div>
 
         <div class="mb-3">
           <label class="form-label">Password (akun login pasien)</label>
-          <input type="password" name="password" class="form-control" required />
+          <input type="text" name="password" id="password" class="form-control" required />
         </div>
+
 
         <div class="mb-3">
           <label class="form-label">NIK</label>
-          <input type="text" name="nik" class="form-control" required />
+          <input type="text" name="nik" value="<?= htmlspecialchars($data['nik'] ?? '') ?>" class="form-control" required />
         </div>
 
         <div class="mb-3">
           <label class="form-label">Alamat</label>
-          <textarea name="alamat" class="form-control" rows="3" required></textarea>
+          <textarea name="alamat" class="form-control" rows="3" required><?= htmlspecialchars($data['alamat'] ?? '') ?></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Jenis Kelamin</label>
+          <input type="text" name="jenis_kelamin" class="form-control" value="<?= htmlspecialchars($data['jenis_kelamin'] ?? '') ?>" />
         </div>
 
         <div class="mb-3">
           <label class="form-label">Tanggal Lahir</label>
-          <input type="date" name="tanggal_lahir" class="form-control" required />
+          <input type="date" name="tanggal_lahir" class="form-control" value="<?= htmlspecialchars($data['tanggal_lahir'] ?? '') ?>" required />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Agama</label>
+          <input type="text" name="agama" class="form-control" value="<?= htmlspecialchars($data['agama'] ?? '') ?>" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Status</label>
+          <input type="text" name="status_perkawinan" class="form-control" value="<?= htmlspecialchars($data['status_perkawinan'] ?? '') ?>" />
         </div>
 
         <button type="submit" class="btn btn-success">Simpan Pasien</button>
@@ -74,7 +75,26 @@
   </div>
 
   <!-- Bootstrap JS -->
+   <script>
+function generateCredentials() {
+  const nama = document.querySelector('input[name="nama"]').value.trim().toLowerCase().replace(/\s+/g, '');
+  const rand = Math.floor(100 + Math.random() * 900); // angka 3 digit
+  const username = nama ? nama + rand : "user" + rand;
+  
+  const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$";
+  let password = "";
+  for (let i = 0; i < 10; i++) {
+    password += charset[Math.floor(Math.random() * charset.length)];
+  }
+
+  document.getElementById("username").value = username;
+  document.getElementById("password").value = password;
+}
+</script>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/styling.js"></script>
+
 </body>
 
 </html>

@@ -1,11 +1,44 @@
-<!-- Sidebar -->
-  	<div class="sidebar pasien">
-    <h2><i class="fas fa-user"></i> Dashboard Pasien</h2>
-    <ul>
-      <li><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
-      <li><a href="#"><i class="fas fa-calendar-check"></i> Jadwal Saya</a></li>
-      <li><a href="#"><i class="fas fa-file-medical"></i> Rekam Medis</a></li>
-      <li><a href="#"><i class="fas fa-vials"></i> Hasil Lab</a></li>
-      <li><a href="logout.php" onclick="return confirm('Yakin ingin logout?')"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
-    </ul>
-  </div>
+<div id="sidebar" class="sidebar universal-sidebar">
+  <h2 class="logo-heading" id="logoToggle" style="cursor: pointer;">
+    <img src="assets/img/logo.png" alt="Logo">
+    <span>OneClick</span>
+  </h2>
+  <ul>
+    <li data-tooltip="Dashboard">
+      <a href="index.php?page=dashboard-pasien" class="sidebar-link">
+        <i class="fas fa-home"></i>
+        <span>Dashboard</span>
+      </a>
+    </li>
+    <li data-tooltip="Riwayat">
+      <a href="index.php?page=riwayat-penjadwalan" class="sidebar-link">
+        <i class="fas fa-clock"></i>
+        <span>Riwayat Penjadwalan</span>
+      </a>
+    </li>
+    <li data-tooltip="Request Jadwal">
+      <a href="index.php?page=request-jadwal" class="sidebar-link">
+        <i class="fas fa-calendar-plus"></i>
+        <span>Request Jadwal</span>
+      </a>
+    </li>
+    <li data-tooltip="Rekam Medis">
+      <a href="index.php?page=pasien-rekam-medis" class="sidebar-link">
+        <i class="fas fa-file-medical"></i>
+        <span>Rekam Medis</span>
+      </a>
+    </li>
+    <li data-tooltip="Hasil Lab">
+      <a href="index.php?page=hasil-lab-pasien" class="sidebar-link">
+        <i class="fas fa-vial"></i>
+        <span>Hasil Lab</span>
+      </a>
+    </li>
+    <li data-tooltip="Logout">
+      <a href="index.php?page=logout" class="sidebar-link" onclick="return confirm('Yakin ingin logout?')">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </li>
+  </ul>
+</div>

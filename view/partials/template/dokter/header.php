@@ -1,222 +1,166 @@
+<?php
+$jadwal_hari_ini = 3;
+$total_pasien = 5;
+$rekam_medis_bulan_ini = 2;
+$total = $jadwal_hari_ini + $total_pasien + $rekam_medis_bulan_ini;
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Dokter - Medical System</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --success-color: #27ae60;
-            --warning-color: #f39c12;
-            --info-color: #17a2b8;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Dokter</title>
+  <link rel="stylesheet" href="assets/css/dashboard.css">    
+  <link rel="stylesheet" href="assets/css/dokter.css">    
+  <link rel="stylesheet" href="assets/css/pasien.css">    
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    /* === GLOBAL === */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f6f9fc;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
 
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+/* === MAIN CONTENT === */
+.main-content {
+  margin-left: 260px; /* jika ada sidebar */
+  padding: 20px;
+}
 
-        .sidebar {
-            background: var(--primary-color);
-            min-height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 250px;
-            transition: all 0.3s;
-            z-index: 1000;
-        }
+/* === NAVBAR ADMIN === */
+.navbar-admin {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 20px;
+}
 
-        .sidebar.collapsed {
-            width: 70px;
-        }
+.navbar-admin h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
 
-        .sidebar-header {
-            padding: 20px;
-            text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
+.navbar-admin p {
+  font-size: 14px;
+  color: #777;
+}
 
-        .sidebar-header h4 {
-            color: white;
-            margin: 0;
-            font-size: 1.2rem;
-        }
+/* === FORM CONTAINER === */
+.form-container {
+  max-width: 100%;
+}
 
-        .sidebar-header.collapsed h4 {
-            display: none;
-        }
+/* === CARD === */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
+}
 
-        .nav-link {
-            color: rgba(255,255,255,0.8) !important;
-            padding: 15px 20px;
-            border-radius: 0;
-            transition: all 0.3s;
-        }
+.card-body {
+  padding: 20px;
+}
 
-        .nav-link:hover, .nav-link.active {
-            background: var(--secondary-color);
-            color: white !important;
-        }
+/* === TABLE === */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
 
-        .nav-link i {
-            width: 20px;
-            text-align: center;
-            margin-right: 10px;
-        }
+.table th,
+.table td {
+  padding: 12px 15px;
+  text-align: left;
+  vertical-align: middle;
+}
 
-        .sidebar.collapsed .nav-link span {
-            display: none;
-        }
+.table th {
+  background-color: #f4f6f9;
+  font-weight: 600;
+  color: #333;
+}
 
-        .main-content {
-            margin-left: 250px;
-            transition: all 0.3s;
-            min-height: 100vh;
-        }
+.table td {
+  background-color: #fff;
+}
 
-        .main-content.expanded {
-            margin-left: 70px;
-        }
+.table-striped tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
 
-        .top-navbar {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding: 15px 30px;
-            margin-bottom: 30px;
-        }
+/* === BUTTONS === */
+.btn {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 
-        .content-wrapper {
-            padding: 0 30px 30px;
-        }
+.btn-primary {
+  background-color: #007bff;
+  border: none;
+}
 
-        .stats-card {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-            border-left: 4px solid var(--secondary-color);
-        }
+.btn-success {
+  background-color: #28a745;
+  border: none;
+}
 
-        .stats-card:hover {
-            transform: translateY(-5px);
-        }
+.btn:hover {
+  opacity: 0.9;
+}
 
-        .stats-card.warning {
-            border-left-color: var(--warning-color);
-        }
+/* === RESPONSIVE === */
+@media screen and (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding: 10px;
+  }
 
-        .stats-card.success {
-            border-left-color: var(--success-color);
-        }
+  .navbar-admin h1 {
+    font-size: 22px;
+  }
 
-        .stats-card.danger {
-            border-left-color: var(--accent-color);
-        }
+  .table th,
+  .table td {
+    font-size: 12px;
+    padding: 8px;
+  }
 
-        .stats-card.info {
-            border-left-color: var(--info-color);
-        }
+  .btn {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}
+.main-content {
+  margin-left: 260px;
+  padding: 30px 40px; /* Tambah padding kiri & kanan */
+  background-color: #f9f9f9; /* Opsional: warna latar belakang */
+  min-height: 100vh; /* Supaya tinggi penuh meskipun kontennya sedikit */
+  box-sizing: border-box;
+}
 
-        .stats-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
+.table-responsive {
+  margin-top: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 10px;
+}
 
-        .feature-section {
-            background: white;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .feature-item {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-left: 4px solid var(--secondary-color);
-            transition: all 0.3s;
-        }
-
-        .feature-item:hover {
-            background: #e9ecef;
-            transform: translateX(5px);
-        }
-
-        .feature-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .data-flow {
-            background: #2c3e50;
-            color: white;
-            border-radius: 10px;
-            padding: 20px;
-            font-family: 'Courier New', monospace;
-            overflow-x: auto;
-        }
-
-        .data-flow-item {
-            margin-left: 20px;
-            position: relative;
-        }
-
-        .data-flow-item:before {
-            content: "└─";
-            position: absolute;
-            left: -20px;
-            color: #3498db;
-        }
-
-        .btn-toggle {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            z-index: 1001;
-            background: var(--primary-color);
-            border: none;
-            color: white;
-            padding: 10px;
-            border-radius: 5px;
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 100%;
-                transform: translateX(-100%);
-            }
-            
-            .sidebar.show {
-                transform: translateX(0);
-            }
-            
-            .main-content {
-                margin-left: 0;
-            }
-            
-            .btn-toggle {
-                display: block;
-            }
-        }
-
-        @media (min-width: 769px) {
-            .btn-toggle {
-                display: none;
-            }
-        }
-    </style>
+  </style>
 </head>
-<body>
-    
-    
-    
+<body class="dokter">

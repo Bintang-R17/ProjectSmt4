@@ -1,39 +1,28 @@
-/* === GLOBAL === */
-body {
+/* === RESET & GLOBAL === */
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+body {
   font-family: "Segoe UI", sans-serif;
   background-color: #f6f9fc;
+  color: #2a2a2a;
 }
 
-/* === SIDEBAR === */
-/* === SIDEBAR PER ROLE === */
-/* === SIDEBAR === */
-.sidebar {
+/* === SIDEBAR UMUM === */
+.sidebar.universal-sidebar {
   width: 240px;
-  color: rgb(42, 37, 37);
   height: 100vh;
+  background-color: #ffffff;
   padding: 20px;
   position: fixed;
+  color: rgb(42, 37, 37);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.sidebar.admin {
-  background-color: #ffffff;
-}
-
-.sidebar.dokter {
-  background-color: #ffffff;
-}
-
-.sidebar.pasien {
-  background-color: #ffffff;
-}
-
-.sidebar.petugas {
-  background-color: #ffffff;
-}
-
-.sidebar h2 {
+.sidebar.universal-sidebar h2 {
   font-size: 22px;
   margin-bottom: 30px;
   display: flex;
@@ -41,15 +30,16 @@ body {
   gap: 10px;
 }
 
-.sidebar ul {
+.sidebar.universal-sidebar ul {
   list-style: none;
+  padding: 0;
 }
 
-.sidebar ul li {
+.sidebar.universal-sidebar ul li {
   margin-bottom: 15px;
 }
 
-.sidebar ul li a {
+.sidebar.universal-sidebar ul li a {
   color: rgb(42, 37, 37);
   text-decoration: none;
   display: flex;
@@ -60,59 +50,62 @@ body {
   transition: background-color 0.3s;
 }
 
-.sidebar.admin ul li a:hover {
+.sidebar.universal-sidebar ul li a:hover {
   background-color: #0274ed75;
 }
 
-.sidebar.dokter ul li a:hover {
-  background-color: #0562c6;
-}
 
-.sidebar.pasien ul li a:hover {
+/* === HOVER STYLING BERDASARKAN ROLE === */
+body.admin .sidebar ul li a:hover,
+body.pasien .sidebar ul li a:hover {
   background-color: #0274ed75;
 }
 
-.sidebar.petugas ul li a:hover {
+body.dokter .sidebar ul li a:hover,
+body.petugas .sidebar ul li a:hover {
   background-color: #0562c6;
 }
+
 
 /* === MAIN CONTENT === */
 .main-content {
-  margin-left: 250px;
+  margin-left: 260px;
   padding: 30px;
 }
 
-/* === CONTAINER WRAPPER UNTUK KONTEN === */
 .container-page {
-  max-width: 900px;
+  width: 100%;
+  padding: 0 30px;
   margin: 0 auto;
 }
 
-/* === NAVBAR / HEADER === */
+/* === NAVBAR === */
 .navbar-admin {
   background-color: #ffffff;
+  padding: 24px 32px;
   border-radius: 16px;
-  padding: 25px 30px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   margin-bottom: 30px;
 }
 
 .navbar-admin h1 {
   font-size: 28px;
-  margin-bottom: 5px;
+  font-weight: bold;
+  margin-bottom: 4px;
 }
 
 .navbar-admin p {
-  color: #666;
+  font-size: 14px;
+  color: #555;
   margin: 0;
 }
 
-/* === FORM TAMBAH PASIEN === */
+/* === FORM WRAPPER === */
 .form-container {
   background-color: #ffffff;
-  padding: 30px;
+  padding: 32px;
   border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .form-container h4 {
@@ -122,52 +115,56 @@ body {
   color: #1c1c1c;
 }
 
+/* === FORM ELEMENTS === */
 .form-label {
   font-weight: 600;
-  margin-bottom: 8px;
-  color: #2a2a2a;
+  margin-bottom: 6px;
 }
 
 .form-control,
 textarea {
   border-radius: 12px;
-  border: 1px solid #d0d7de;
-  padding: 12px 14px;
+  border: 1px solid #ced4da;
+  padding: 12px;
   font-size: 14px;
-  transition: all 0.3s ease;
   background-color: #f9f9f9;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+textarea {
+  resize: vertical;
 }
 
 .form-control:focus,
 textarea:focus {
-  border-color: #0d6efd;
   background-color: #ffffff;
+  border-color: #007bff;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
 }
 
 /* === BUTTONS === */
 .btn {
-  padding: 10px 20px;
-  border-radius: 10px;
   font-weight: 600;
-  transition: all 0.2s ease;
+  border-radius: 10px;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
 }
 
 .btn-success {
   background: linear-gradient(135deg, #28a745, #65c16f);
+  color: white;
   border: none;
-  color: #fff;
 }
 
 .btn-success:hover {
-  background: #218838;
+  background-color: #218838;
 }
 
 .btn-secondary {
   background-color: #6c757d;
+  color: white;
   border: none;
-  color: #fff;
   margin-left: 10px;
 }
 
@@ -175,223 +172,94 @@ textarea:focus {
   background-color: #5a6268;
 }
 
-/* === RESPONSIVE === */
-@media (max-width: 768px) {
-  .sidebar {
-    display: none;
-  }
-
-  .main-content {
-    margin-left: 0;
-    padding: 20px;
-  }
-
-  .container-page {
-    margin: 0 10px;
-  }
-
-  .form-container {
-    padding: 20px;
-  }
-
-  .btn {
-    width: 100%;
-    margin-bottom: 10px;
-  }
-
-  .btn-secondary {
-    margin-left: 0;
-  }
-}
-
-/* === REKAM MEDIS PASIEN === */
-.rekam-container {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 0 20px;
-}
-
-.rekam-card {
-  background-color: #ffffff;
-  border-radius: 16px;
-  padding: 0;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
-}
-
-.rekam-card .card-header {
-  background: linear-gradient(135deg, #004187, #03cdec);
-  color: #000000;
-  padding: 25px 30px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.rekam-card .card-header h4 {
-  font-size: 22px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.rekam-card .card-body {
-  padding: 25px 30px;
-  background-color: #ffffff;
-}
-
-.rekam-card .table {
-  margin: 0;
-  background-color: #ffffff;
-}
-
-.rekam-card .table thead th {
-  background-color: #f5f7fa;
-  font-weight: 600;
-  font-size: 14px;
-  color: #333;
-  border-bottom: 2px solid #dee2e6;
-  text-align: center;
-  padding: 12px 15px;
-}
-
-.rekam-card .table tbody td {
-  font-size: 14px;
-  padding: 12px 15px;
-  border: 1px solid #e9ecef;
-  vertical-align: middle;
-  background-color: #ffffff;
-  transition: background-color 0.2s ease;
-}
-
-.rekam-card .table tbody tr:hover td {
-  background-color: #f8fbff;
-}
-
-.rekam-card .text-center {
-  color: #888;
-  font-style: italic;
-}
-
-/* === RESPONSIVE === */
-@media (max-width: 768px) {
-  .rekam-container {
-    margin: 20px 10px;
-  }
-
-  .rekam-card .card-body {
-    padding: 20px;
-  }
-
-  .rekam-card .table thead th,
-  .rekam-card .table tbody td {
-    font-size: 13px;
-    padding: 10px;
-  }
-}
-
-/* === DAFTAR RUJUKAN === */
-.body-card {
-  background-color: #ffffff;
-  border-radius: 16px;
-  padding: 25px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-  margin-bottom: 40px;
-}
-
-.table th,
-.table td {
-  font-size: 14px;
-  text-align: center;
-  vertical-align: middle;
-}
-
-.table thead th {
-  background-color: #f4f7fa;
-  font-weight: 600;
-}
-
-.badge {
-  padding: 6px 10px;
-  font-size: 13px;
-  font-weight: 500;
-  border-radius: 10px;
-}
-
-/* === LIST PASIEN (KOTAK PUTIH) === */
-.list-pasien-container {
-  max-width: 1100px;
-  margin: 40px auto;
-  padding: 0 20px;
-}
-
-.list-pasien-card {
-  background-color: #ffffff;
-  border-radius: 16px;
-  padding: 30px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-}
-
-.list-pasien-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-.list-pasien-header h2 {
-  font-size: 24px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.btn-tambah-pasien {
-  background: linear-gradient(135deg, #0d6efd, #5ea2ff);
-  color: #ffffff;
-  border: none;
-  padding: 10px 20px;
-  font-weight: 600;
-  border-radius: 10px;
-  text-decoration: none;
-  transition: 0.3s ease;
-}
-
-.btn-tambah-pasien:hover {
-  background-color: #0b5ed7;
-  color: #fff;
-}
-
+/* === TABEL PASIEN === */
 .table-pasien {
+  margin-top: 20px;
   font-size: 14px;
+  border-collapse: collapse;
+  width: 100%;
 }
 
-.table-pasien thead th {
-  background-color: #f4f7fa;
-  text-align: center;
-  font-weight: 600;
-  padding: 12px;
+.table-pasien th,
+.table-pasien td {
+  padding: 12px 15px;
+  text-align: left;
 }
 
-.table-pasien tbody td {
-  background-color: #ffffff;
-  text-align: center;
-  padding: 12px;
-  border: 1px solid #dee2e6;
+.table-pasien thead {
+  background-color: #007bff;
+  color: white;
 }
 
-.table-pasien tbody tr:hover td {
-  background-color: #f1f8ff;
+.table-pasien tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.table-pasien tbody tr:hover {
+  background-color: #e1f0ff;
 }
 
 .btn-rekam {
   background-color: #17a2b8;
-  color: #ffffff;
+  color: white;
   padding: 6px 12px;
+  border-radius: 6px;
   font-size: 13px;
-  border-radius: 8px;
   text-decoration: none;
+  margin-right: 5px;
   display: inline-block;
-  transition: 0.2s ease;
+  transition: background-color 0.3s;
 }
 
-.btn-rekam:hover {
+.btn-smartwatch {
   background-color: #138496;
-  color: #ffffff;
+    color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-decoration: none;
+  margin-right: 5px;
+  display: inline-block;
+  transition: background-color 0.3s;
 }
+
+.btn-tambah-pasien {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 20px;
+  transition: background-color 0.3s;
+}
+
+.btn-tambah-pasien:hover {
+  background-color: #0056b3;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .navbar-admin {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

@@ -33,6 +33,35 @@ class HasilPemeriksaan {
     return $result->fetch_all(MYSQLI_ASSOC);
 }
 
+    public function getByPasienAndJenis($pasien_id, $jenis_id) {
+        $query = "SELECT h.*, jp.nama AS jenis_pemeriksaan
+                FROM hasil_lab h
+                JOIN jenis_pemeriksaan jp ON jp.id = h.jenis_id
+                WHERE h.pasien_id = ? AND h.jenis_id = ?
+                ORDER BY h.tanggal DESC";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bind_param("ii", $pasien_id, $jenis_id);
+        $stmt->execute();
+        return $stmt->get_result();
+    }
+
+    public function insertHasilLab($pasien_id, $jenis_id, $tanggal, $catatan) {
+        $query = "INSERT INTO hasil_lab (pasien_id, jenis_id, tanggal, catatan) VALUES (?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bind_param("iiss", $pasien_id, $jenis_id, $tanggal, $catatan);
+        if ($stmt->execute()) {
+            return $this->conn->insert_id;
+        }
+        return false;
+    }
+
+    public function insertHasilLabParameter($hasil_lab_id, $parameter_id, $nilai) {
+        $query = "INSERT INTO hasil_parameter (hasil_lab_id, parameter_id, nilai) VALUES (?, ?, ?)";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bind_param("iid", $hasil_lab_id, $parameter_id, $nilai);
+        return $stmt->execute();
+    }
+
 
     // Ambil satu hasil berdasarkan id (untuk form rujukan)
     public function getById($id) {

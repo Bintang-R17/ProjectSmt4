@@ -141,15 +141,15 @@ class User {
     return false;
 }
     // GET BY ID
-    public static function getById($id) {
-        global $koneksi;
+    public function getById($id) {
         $sql = "SELECT * FROM users WHERE id = ?";
-        $stmt = mysqli_prepare($koneksi, $sql);
-        mysqli_stmt_bind_param($stmt, 'i', $id);
-        mysqli_stmt_execute($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        return mysqli_fetch_assoc($result);
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc();
     }
+
 
     // GET BY ROLE
     public function getByRole($role) {

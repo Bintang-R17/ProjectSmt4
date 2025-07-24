@@ -149,6 +149,17 @@ class Konsultasi
         }
     }
 
+    public function getJumlahPerTanggal() {
+        $sql = "SELECT tanggal, COUNT(*) AS jumlah FROM jadwal_konsultasi GROUP BY tanggal ORDER BY tanggal ASC";
+        $result = $this->conn->query($sql);
+
+        $data = [];
+        while ($row = $result->fetch_assoc()) {
+            $data[] = $row;
+        }
+        return $data;
+    }
+
 }
 
 ?>

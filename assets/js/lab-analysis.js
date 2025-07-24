@@ -124,3 +124,49 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+// ========== Form Input Hasil Lab Dinamis ==========
+document.addEventListener("DOMContentLoaded", function () {
+  const jenisSelect = document.getElementById("jenis_id");
+  const paramFields = document.getElementById("parameter-fields");
+
+  if (jenisSelect && paramFields) {
+    jenisSelect.addEventListener("change", function () {
+      const jenisId = this.value;
+      console.log("[DEBUG] Jenis dipilih:", jenisId);
+      if (!jenisId) {
+        paramFields.innerHTML = "";
+        return;
+      }
+      fetch(`/ProjectSmt4/api/parameter.php?jenis_id=${jenisId}`)
+        .then((res) => {
+          console.log("[DEBUG] Status fetch:", res.status);
+          return res.text();
+        })
+        .then((text) => {
+          console.log("[DEBUG] Response fetch:", text);
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (e) {
+            paramFields.innerHTML = `<div style='color:red'>[DEBUG] JSON parse error: ${e.message}<br>Response:<br><pre>${text}</pre></div>`;
+            return;
+          }
+          console.log("[DEBUG] Data parameter:", data);
+          let html = "";
+          data.forEach((param, idx) => {
+            html += `<div class='mb-3'>
+    <label class='form-label'>${param.nama_parameter} ${
+              param.satuan ? `(${param.satuan})` : ""
+            } [${param.nilai_min} - ${param.nilai_max}]:</label>
+    <input type='hidden' name='parameter_id[]' value='${param.id}'>
+    <input type='text' name='nilai[]' class='form-control' required>
+  </div>`;
+          });
+          paramFields.innerHTML = html;
+        })
+        .catch((err) => {
+          paramFields.innerHTML = `<div style='color:red'>[DEBUG] Fetch error: ${err.message}</div>`;
+        });
+    });
+  }
+});

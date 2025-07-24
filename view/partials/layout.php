@@ -7,7 +7,7 @@ switch ($_SESSION['role']) {
         break;
     case 'dokter':
         include __DIR__ . '/template/dokter/header.php';
-        // include __DIR__ . '/navbar/navbarDokter.php';
+        include __DIR__ . '/navbar/navbarDokter.php';
         include __DIR__ . '/template/dokter/footer.php';
 
         break;

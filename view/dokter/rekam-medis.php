@@ -1,19 +1,14 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Rekam Medis Pasien</title>
+  <?php include __DIR__ . '/../partials/layout.php' ?>
 
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-
-<div class="container mt-5">
-    <div class="card shadow-sm">
-        <div class="card-header bg-success text-white">
-            <h4 class="mb-0">Rekam Medis Pasien</h4>
+<div class="main-content">
+    <!-- Header -->
+      <div class="navbar navbar-admin p-4">
+        <div class="welcome">
+          <h1><i class=""></i> Rekam Medis Pasien</h1>
+          <p class="text-muted">Riwayat Periksa Pasien</p>
         </div>
+      </div>
+    <div class="card shadow-sm">
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-bordered table-striped align-middle">

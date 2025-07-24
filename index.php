@@ -55,7 +55,7 @@ switch ($page) {
 
     case 'dashboard-dokter':
         checkRole('dokter');
-        $db = (new Database())->getConnection(); // koneksi DB
+        $db = (new Database())->getConnection();
         $dokterModel = new Dokter($db);
         require 'view/dokter/dashboard.php';
         break;
@@ -102,22 +102,25 @@ switch ($page) {
         $controller = new DokterController();
         $controller->listPasien();
         break;
+        
     case 'analyze-lab':
         $controller = new MedicalAnalysisController();
         $controller->handleApiRequest();
         break;
+
     case 'manage-pasien';
         $dokter = new DokterController();
         $dokter->listPasien();
         break;
+
     case 'detail-pasien':
-        $dokter = new DokterController();
-        $dokter->listHasilLabPasien($_GET['id']);
+        $controller = new RekamMedisController($conn);
+        $controller->hasilLabPasienByIdDokter($_GET['id']); // id = pasien_id
         break;
     
     case 'detail-hasil-lab':
         $controller = new MedicalAnalysisController();
-        $controller->showLabResultDetail($_GET['id']); // id = hasil_lab_id
+        $controller->showDetail($_GET['id']); // id = hasil_lab_id
         break;
 
     case 'list-jadwal':
@@ -131,8 +134,8 @@ switch ($page) {
         break;
 
     case 'request-jadwal':
-        $controller = new JadwalController();
-        $controller->mintaKonsultasi();
+        $controller = new DokterController();
+        $controller->tampilFormRequest();
         break;
     
     case 'periksa':
@@ -152,7 +155,7 @@ switch ($page) {
 
     case 'rekam-medis':
         $controller = new JadwalController();
-        $controller->rekamMedisPasien($_GET[$_SESSION['pasien_id']]); // id = pasien_id
+        $controller->rekamMedisPasien($_SESSION['pasien_id']); // id = pasien_id
         break;
 
     case 'form-rujukan':
@@ -196,6 +199,11 @@ switch ($page) {
         $controller->simpanRequestKonsultasi();
         break;
     
+    case 'simpan-request':
+        $controller = new JadwalController();
+        $controller->mintaKonsultasi();
+        break;
+    
      case 'form-buat-jadwal':
         $controller = new JadwalController();
         $controller->formBuatJadwal();
@@ -227,8 +235,58 @@ switch ($page) {
         break;
     
     case 'hasil-lab-pasien':
+        $controller = new SmartwatchSyncController();
+        $controller->index();
+        break;
+    
+    case 'input-hasil-lab':
+        $controller = new HasilLabController($conn);
+        $controller->showInputForm();
+        break;
+
+    // case 'data-smartwatch':
+    //     $controller = new SmartwatchSyncController();
+    //     $controller->sync();
+    //     break;
+
+    case 'proses-sync-smartwatch':
+        $controller = new SmartwatchSyncController();
+        $controller->processSyncByPasienId($_GET['id']);
+        break;
+
+    case 'proses-smartwatch':
+        $controller = new SmartwatchSyncController();
+        $controller->processSyncByPasien($_GET['id']);
+        break;
+    
+    case 'hasil-lab':
+        $controller = new RekamMedisController($conn);
+        $controller->hasilLabPasienByIdPetugas($_GET['id']); 
+        break;
+
+    case 'upload-ocr':
+        $controller = new OcrController();
+        $controller->showUploadForm();
+        break;
+
+    case 'process-ocr':
+        $controller = new OcrController();
+        $controller->processUpload();
+        break;
+
+    case 'list-hasil-lab':
         $controller = new RekamMedisController($conn);
         $controller->listHasilLabSaya();
+        break;
+
+    case 'lihat-jadwal':
+        $controller = new JadwalController();
+        $controller->jadwalPasien();
+        break;
+
+    case 'riwayat-penjadwalan':
+        $controller = new RiwayatController($conn);
+        $controller->tampilkanRiwayat($_SESSION['user_id']);
         break;
     
     default:

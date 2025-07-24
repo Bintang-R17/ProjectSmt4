@@ -1,31 +1,4 @@
-<!DOCTYPE html>
-<html lang="id">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buat Jadwal Konsultasi</title>
-
-  <!-- Bootstrap & Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  <link rel="stylesheet" href="/../ProjectSmt4/assets/css/petugas.css">
-</head>
-
-
-<body>
-  <!-- SIDEBAR -->
-  <div class="sidebar petugas">
-    <h2><i class="fas fa-user-shield"></i> Dashboard Petugas</h2>
-    <ul>
-      <li><a href="index.php?page=dashboard-petugas"><i class="fas fa-home"></i> Dashboard</a></li>
-      <li><a href="index.php?page=list-pasien-petugas"><i class="fas fa-users"></i> Data Pasien</a></li>
-      <li><a href="index.php?page=list-jadwal-petugas"><i class="fas fa-calendar-alt"></i> Riwayat Penjadwalan</a></li>
-      <li><a href="index.php?page=logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
-    </ul>
-  </div>
+    <?php include __DIR__ . '/../partials/layout.php' ?>
 
   <!-- MAIN CONTENT -->
   <div class="main-content">
@@ -35,7 +8,7 @@
       </div>
     </div>
     <div class="form-container">
-      <form method="POST" action="index.php?page=buat-jadwal">
+      <form method="POST" action="index.php?page=buat-jadwal" id="formJadwalLangsung">
         <h4>Form Tambah Pasien Baru</h4>
         <div class="mb-3">
           <label class="form-label">Pasien:</label>
@@ -52,7 +25,7 @@
           <select name="id_dokter" class="form-select" required>
             <option value="">-- Pilih Dokter --</option>
             <?php foreach ($data_dokter as $dokter): ?>
-              <option value="<?= $dokter['id'] ?>"><?= $dokter['nama_lengkap'] ?> (<?= $dokter['spesialisasi'] ?>)
+              <option value="<?= $dokter['dokter_id'] ?>"><?= $dokter['nama_lengkap'] ?> (<?= $dokter['spesialisasi'] ?>)
               </option>
             <?php endforeach; ?>
           </select>
@@ -77,6 +50,52 @@
 
   <!-- Initialize Flatpickr after library is loaded -->
   <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.querySelector("#formJadwalLangsung");
+      const tanggalInput = document.querySelector('input[name="tanggal"]');
+
+      form.addEventListener("submit", function (e) {
+        const selectedDate = new Date(tanggalInput.value);
+        const now = new Date();
+
+        // Validasi 1: Apakah tanggal valid?
+        if (isNaN(selectedDate.getTime())) {
+          e.preventDefault();
+          Swal.fire({
+            icon: "error",
+            title: "Tanggal tidak valid",
+            text: "Silakan pilih tanggal yang benar.",
+          });
+          return;
+        }
+
+        // Validasi 2: Apakah tahun terlalu besar atau terlalu kecil?
+        const year = selectedDate.getFullYear();
+        if (year < 2020 || year > 2100) {
+          e.preventDefault();
+          Swal.fire({
+            icon: "error",
+            title: "Tahun tidak valid",
+            text: "Tahun harus antara 2020 dan 2100.",
+          });
+          return;
+        }
+
+        // Validasi 3: Tidak boleh pilih tanggal yang sudah lewat
+        const selectedDateOnly = selectedDate.setHours(0, 0, 0, 0);
+        const todayOnly = now.setHours(0, 0, 0, 0);
+        if (selectedDateOnly < todayOnly) {
+          e.preventDefault();
+          Swal.fire({
+            icon: "warning",
+            title: "Tanggal sudah lewat",
+            text: "Silakan pilih tanggal hari ini atau setelahnya.",
+          });
+          return;
+        }
+      });
+    });
+
     document.addEventListener('DOMContentLoaded', function() {
       // Initialize all flatpickr inputs
       document.querySelectorAll('.flatpickr-input').forEach(function(input) {
@@ -96,6 +115,7 @@
         });
       });
     });
+    
     $(function() {
     $('#jam_konsultasi').timepicker({
       timeFormat: 'HH:mm',
@@ -103,7 +123,20 @@
       oneLine: true
     });
   });
-  </script>
-</body>
+  <?php if (isset($_SESSION['success'])): ?>
+<script>
+  Swal.fire({
+    icon: 'success',
+    title: 'Berhasil',
+    text: '<?= $_SESSION["success"] ?>',
+    timer: 2000,
+    showConfirmButton: false
+  }).then(() => {
+    // setelah alert selesai, redirect ke halaman list jadwal
+    window.location.href = "index.php?page=list-jadwal-petugas";
+  });
+</script>
+<?php unset($_SESSION['success']); ?>
+<?php endif; ?>
 
-</html>
+  </script>

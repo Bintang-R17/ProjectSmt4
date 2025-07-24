@@ -35,10 +35,11 @@ SELECT
     p.tanggal_lahir
 FROM hasil_lab hl
 JOIN jenis_pemeriksaan jp ON hl.jenis_id = jp.id
-JOIN users u ON hl.user_id = u.id
-LEFT JOIN pasien p ON u.id = p.user_id
+JOIN pasien p ON hl.pasien_id = p.id
+JOIN users u ON p.user_id = u.id
 WHERE hl.id = ?
 ";
+
 
 $stmtPasien = $conn->prepare($sqlPasien);
 if (!$stmtPasien) {
@@ -114,166 +115,146 @@ while ($row = $resultParameter->fetch_assoc()) {
 }
 
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analisis & Rekomendasi Hasil Lab</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        .patient-info {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        .status-normal { border-left: 4px solid #28a745; }
-        .status-warning { border-left: 4px solid #ffc107; }
-        .status-danger { border-left: 4px solid #dc3545; }
-        .ai-response {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            border-radius: 15px;
-            padding: 20px;
-        }
-        .loading-overlay {
-            background: rgba(255,255,255,0.9);
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-        }
-    </style>
-</head>
-<body>
-<div class="container-fluid mt-4">
-    <div class="row">
-        <div class="col-12">
-            <!-- Header Informasi Pasien -->
-            <div class="card mb-4">
-                <div class="card-header patient-info">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <h4 class="mb-1"><i class="fas fa-user-md"></i> <?= htmlspecialchars($pasienData['nama_pasien']) ?></h4>
-                            <p class="mb-0">
-                                <i class="fas fa-id-card"></i> NIK: <?= htmlspecialchars($pasienData['nik'] ?: 'Tidak tersedia') ?>
-                            </p>
-                            <?php if (!empty($pasienData['alamat'])): ?>
-                                <small><i class="fas fa-map-marker-alt"></i> <?= htmlspecialchars($pasienData['alamat']) ?></small>
-                            <?php endif; ?>
-                        </div>
-                        <div class="col-md-4 text-end">
-                            <h5><?= htmlspecialchars($pasienData['jenis_pemeriksaan']) ?></h5>
-                            <small>Tanggal: <?= date('d/m/Y', strtotime($pasienData['tanggal'])) ?></small><br>
-                            <small>ID Lab: #<?= htmlspecialchars($hasil_lab_id) ?></small>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<?php
+$jadwal_hari_ini = 3;
+$total_pasien = 45;
+$rekam_medis_bulan_ini = 20;
+$total = $jadwal_hari_ini + $total_pasien + $rekam_medis_bulan_ini;
+?>
+  <?php include __DIR__ . '/../partials/layout.php' ?>
 
-            <!-- Hasil Lab Detail -->
-            <div class="card mb-4">
-                <div class="card-header bg-primary text-white">
-                    <h5 class="mb-0"><i class="fas fa-microscope"></i> Detail Hasil Laboratorium</h5>
-                </div>
-                <div class="card-body">
-                    <?php if (!empty($parametersData)): ?>
-                        <div class="row">
-                            <?php foreach ($parametersData as $param): ?>
-                                <div class="col-md-6 col-lg-4 mb-3">
-                                    <div class="card h-100 status-<?= $param['status_class'] ?>">
-                                        <div class="card-body">
-                                            <h6 class="card-title"><?= htmlspecialchars($param['nama_parameter']) ?></h6>
-                                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                                <span class="h5 mb-0 text-primary"><?= htmlspecialchars($param['nilai']) ?></span>
-                                                <span class="text-muted"><?= htmlspecialchars($param['satuan']) ?></span>
-                                            </div>
-                                            <div class="d-flex justify-content-between align-items-center">
-                                                <small class="text-muted">
-                                                    Normal: 
-                                                    <?php if (!is_null($param['nilai_min']) && !is_null($param['nilai_max'])): ?>
-                                                        <?= $param['nilai_min'] ?> - <?= $param['nilai_max'] ?>
-                                                    <?php else: ?>
-                                                        -
-                                                    <?php endif; ?>
-                                                </small>
-                                                <span class="badge bg-<?= $param['status_class'] ?>"><?= $param['status'] ?></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php else: ?>
-                        <div class="text-center py-4">
-                            <i class="fas fa-exclamation-triangle fa-3x text-muted mb-3"></i>
-                            <p class="text-muted">Tidak ada data parameter ditemukan untuk hasil lab ini.</p>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            </div>
-
-            <!-- Form Konsultasi AI -->
-            <div class="card mb-4">
-                <div class="card-header bg-success text-white">
-                    <h5 class="mb-0"><i class="fas fa-robot"></i> Konsultasi AI Medical</h5>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <div class="form-floating mb-3">
-                                <textarea class="form-control" id="catatanTambahan" style="height: 100px;" 
-                                          placeholder="Tambahkan keluhan, gejala, atau pertanyaan spesifik..."></textarea>
-                                <label for="catatanTambahan">Keluhan atau Pertanyaan Tambahan (Opsional)</label>
-                            </div>
-                        </div>
-                        <div class="col-md-4 d-flex align-items-end">
-                            <button class="btn btn-success btn-lg w-100" id="btnAnalisisAI">
-                                <span id="btnText">
-                                    <i class="fas fa-stethoscope"></i> Dapatkan Rekomendasi
-                                </span>
-                                <span id="btnLoading" class="d-none">
-                                    <span class="spinner-border spinner-border-sm"></span>
-                                    Menganalisis...
-                                </span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Hasil Analisis AI -->
-            <div class="card" id="hasilAnalisisCard" style="display: none;">
-                <div class="card-header bg-info text-white">
-                    <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Analisis & Rekomendasi Medis</h5>
-                </div>
-                <div class="card-body position-relative">
-                    <div class="loading-overlay d-none" id="loadingOverlay">
-                        <div class="text-center">
-                            <div class="spinner-border text-primary" role="status"></div>
-                            <p class="mt-2">Sedang menganalisis hasil lab...</p>
-                        </div>
-                    </div>
-                    <div class="ai-response" id="hasilAnalisisContent">
-                        <!-- Konten hasil analisis akan ditampilkan di sini -->
-                    </div>
-                    <div class="mt-3 text-center">
-                        <small class="text-muted">
-                            <i class="fas fa-exclamation-triangle"></i> 
-                            <strong>Disclaimer:</strong> Analisis ini hanya untuk referensi. 
-                            Konsultasikan dengan dokter untuk diagnosis dan pengobatan yang akurat.
-                        </small>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div id="sidebar" class="sidebar universal-sidebar">
+  <h2 class="logo-heading" id="logoToggle" style="cursor: pointer;">
+    <img src="assets/img/logo.png" alt="Logo">
+    <span>OneClick</span>
+  </h2>
+  <ul>
+    <li data-tooltip="Dashboard">
+      <a href="index.php?page=dashboard-dokter" class="sidebar-link">
+        <i class="fas fa-home"></i><span>Dashboard</span>
+      </a>
+    </li>
+    <li data-tooltip="Pasien">
+      <a href="index.php?page=manage-pasien" class="sidebar-link">
+        <i class="fas fa-users"></i><span>Daftar Pasien</span>
+      </a>
+    </li>
+    <li data-tooltip="Jadwal Konsultasi">
+      <a href="index.php?page=list-jadwal" class="sidebar-link">
+        <i class="fas fa-calendar-check"></i><span>Jadwal Konsultasi</span>
+      </a>
+    </li>
+    <li data-tooltip="Logout">
+      <a href="index.php?page=logout" class="sidebar-link" onclick="return confirm('Yakin ingin logout?')">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+    </li>
+  </ul>
 </div>
 
+<!-- Main Content -->
+<div class="main-content">
+  <div class="container-page">
+
+    <!-- Header -->
+    <div class="navbar navbar-admin p-4">
+      <div class="welcome">
+        <h1><i class="fas fa-microscope"></i> Detail Hasil Laboratorium</h1>
+        <p class="text-muted">Informasi hasil lab dan rekomendasi AI</p>
+      </div>
+    </div>
+
+    <!-- Hasil Lab -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fas fa-microscope"></i> Detail Hasil Laboratorium</h5>
+      </div>
+      <div class="card-body">
+        <?php if (!empty($parametersData)): ?>
+          <div class="row">
+            <?php foreach ($parametersData as $param): ?>
+              <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card h-100 status-<?= $param['status_class'] ?>">
+                  <div class="card-body">
+                    <h6 class="card-title"><?= htmlspecialchars($param['nama_parameter']) ?></h6>
+                    <div class="d-flex justify-content-between mb-2">
+                      <span class="h5 text-primary"><?= htmlspecialchars($param['nilai']) ?></span>
+                      <span class="text-muted"><?= htmlspecialchars($param['satuan']) ?></span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <small class="text-muted">Normal: 
+                        <?php if (!is_null($param['nilai_min']) && !is_null($param['nilai_max'])): ?>
+                          <?= $param['nilai_min'] ?> - <?= $param['nilai_max'] ?>
+                        <?php else: ?> - <?php endif; ?>
+                      </small>
+                      <span class="badge bg-<?= $param['status_class'] ?>"><?= $param['status'] ?></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        <?php else: ?>
+          <div class="text-center py-4">
+            <i class="fas fa-exclamation-triangle fa-3x text-muted mb-3"></i>
+            <p class="text-muted">Tidak ada data parameter ditemukan untuk hasil lab ini.</p>
+          </div>
+        <?php endif; ?>
+      </div>
+    </div>
+
+    <!-- Konsultasi AI -->
+    <div class="card mb-4">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0"><i class="fas fa-robot"></i> Konsultasi AI Medical</h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-8">
+            <div class="form-floating mb-3">
+              <textarea class="form-control" id="catatanTambahan" style="height: 100px;" placeholder="Tambahkan keluhan..."></textarea>
+              <label for="catatanTambahan">Keluhan atau Pertanyaan Tambahan (Opsional)</label>
+            </div>
+          </div>
+          <div class="col-md-4 d-flex align-items-end">
+            <button class="btn btn-success btn-lg w-100" id="btnAnalisisAI">
+              <span id="btnText">
+                <i class="fas fa-stethoscope"></i> Dapatkan Rekomendasi
+              </span>
+              <span id="btnLoading" class="d-none">
+                <span class="spinner-border spinner-border-sm"></span>
+                Menganalisis...
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hasil Analisis AI -->
+    <div class="card" id="hasilAnalisisCard" style="display: none;">
+      <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Analisis & Rekomendasi Medis</h5>
+      </div>
+      <div class="card-body position-relative">
+        <div class="loading-overlay d-none" id="loadingOverlay">
+          <div class="text-center">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-2">Sedang menganalisis hasil lab...</p>
+          </div>
+        </div>
+        <div class="ai-response" id="hasilAnalisisContent">
+          <!-- Hasil dari AI ditampilkan di sini -->
+        </div>
+        <div class="mt-3 text-center">
+          <small class="text-muted">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Disclaimer:</strong> Analisis ini hanya referensi.
+            Tetap konsultasikan ke dokter.
+          </small>
+        </div>
+      </div>
+    </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
 <script>
 // Perbaikan bagian JavaScript di frontend
@@ -327,7 +308,7 @@ document.getElementById('btnAnalisisAI').addEventListener('click', async functio
         }
         
         prompt += `\nMohon berikan analisis profesional yang mencakup:\n`;
-        prompt += `1. Interpretasi hasil lab yang abnormal\n`;
+        prompt += `1. Interpretasi hasil smartwatch yang abnormal\n`;
         prompt += `2. Kemungkinan kondisi medis yang terkait\n`;
         prompt += `3. Rekomendasi tindakan medis lanjutan\n`;
         prompt += `4. Saran gaya hidup atau pencegahan\n`;

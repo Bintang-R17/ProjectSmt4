@@ -1,41 +1,51 @@
-<?php
-$currentLabId = null;
+<?php include __DIR__ . '/../partials/layout.php' ?>
 
-foreach ($labData as $index => $row):
-    $isNewLab = $currentLabId !== $row['hasil_lab_id'];
+<!-- Main Content -->
+<div class="main-content container-page">
+    <!-- Header -->
+    <div class="navbar navbar-admin p-4">
+        <div class="welcome">
+            <h1><i class=""></i>Data Smartwatch</h1>
+            <p class="text-muted">Statistik dan aktivitas pasien berdasarkan Smartwatch</p>
+        </div>
+    </div>
 
-    if ($isNewLab):
-        if ($index !== 0) {
-            echo '</table>';
-            echo '<a href="index.php?page=detail-hasil-lab&id=' . $currentLabId . '" class="btn btn-sm btn-primary">Lihat Detail</a><br><br>';
-        }
+    <div class="card">
+      <div class="card-body">
+        <div class="form-container">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Catatan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($hasil_lab as $row): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($row['tanggal']) ?></td>
+                                <td><?= htmlspecialchars($row['catatan']) ?></td>
+                                <td>
+                                    <a href="index.php?page=detail-hasil-lab&id=<?= $row['id'] ?>" class="btn btn-sm btn-primary">
+                                        Lihat Detail
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
 
-        $currentLabId = $row['hasil_lab_id'];
-?>
-    <h3><?= $row['jenis_pemeriksaan'] ?> - <?= $row['tanggal'] ?></h3>
-    <p>Catatan: <?= $row['catatan'] ?></p>
-    <table border="1" cellpadding="6">
-        <tr>
-            <th>Parameter</th>
-            <th>Nilai</th>
-            <th>Normal</th>
-        </tr>
-<?php
-    endif;
-?>
-    <tr>
-        <td><?= $row['nama_parameter'] ?></td>
-        <td><?= $row['nilai'] ?> <?= $row['satuan'] ?></td>
-        <td><?= $row['nilai_min'] ?> - <?= $row['nilai_max'] ?> <?= $row['satuan'] ?></td>
-    </tr>
-<?php endforeach; ?>
-
-<?php if ($currentLabId): ?>
-    </table>
-    <a href="index.php?page=detail-hasil-lab&id=<?= $currentLabId ?>" class="btn btn-sm btn-primary">Lihat Detail</a>
-<?php endif; ?>
-
-<br><br>
-<a href="index.php?page=list-hasil-lab&user_id=<?= $userId ?>" class="btn btn-outline-secondary">
-  <i class="fas fa-arrow-left"></i> Kembali ke Riwayat Lab
-</a>
+            <div class="mt-4">
+                <a href="index.php?page=list-hasil-lab&user_id=<?= $userId ?>" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Riwayat Lab
+                </a>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

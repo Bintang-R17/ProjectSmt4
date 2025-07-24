@@ -1,3 +1,26 @@
+<?php if (isset($_SESSION['notif'])): ?>
+<script>
+    Swal.fire({
+        icon: 'success',
+        title: 'Berhasil',
+        text: '<?= $_SESSION['notif'] ?>',
+        confirmButtonColor: '#3085d6'
+    });
+</script>
+<?php if (isset($_SESSION['success'])): ?>
+  <script>
+    Swal.fire({
+      icon: 'success',
+      title: 'Sukses!',
+      text: '<?= $_SESSION['success']; ?>',
+      confirmButtonColor: '#3085d6'
+    });
+  </script>
+  <?php unset($_SESSION['success']); ?>
+<?php endif; ?>
+
+<?php unset($_SESSION['notif']); endif; ?>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
@@ -43,5 +66,7 @@
             });
         });
     </script>
+  <script src="assets/js/styling.js"></script>
+
 </body>
 </html>

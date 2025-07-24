@@ -3,7 +3,7 @@
 class RekamMedis
 {
     private $conn;
-    private $table = 'rekam_medis';
+    private $table = 'jadwal_konsultasi';
 
     public $id;
     public $pasien_id;
@@ -116,12 +116,13 @@ class RekamMedis
     // Get rekam medis by pasien
     public function getByPasien($pasien_id)
     {
-        $query = "SELECT * FROM " . $this->table . " WHERE pasien_id = :pasien_id ORDER BY created_at DESC";
+        $query = "SELECT * FROM " . $this->table . " WHERE pasien_id = ? ORDER BY created_at DESC";
         $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':pasien_id', $pasien_id);
+        $stmt->bind_param("i", $pasien_id); // "i" untuk integer
         $stmt->execute();
         return $stmt;
     }
+
 }
 
 
