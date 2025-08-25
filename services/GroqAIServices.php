@@ -9,9 +9,10 @@ class GroqAIService {
     private $apiUrl;
     
     public function __construct() {
-        $this->apiKey = '';
+        $this->apiKey = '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';
         $this->apiUrl = 'https://api.groq.com/openai/v1/chat/completions';
     }
+    
     /**
      * Menganalisis hasil lab menggunakan AI
      * 

@@ -12,7 +12,7 @@ class PembayaranService {
         $this->conn = $conn;
 
         // Konfigurasi Midtrans
-        Config::$serverKey = '';
+        Config::$serverKey = 'Mid-server-6mmCJOsOOikIb3j6n9YndTYA';
         Config::$isProduction = false;
         Config::$isSanitized = true;
         Config::$is3ds = true;
