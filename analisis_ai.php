@@ -16,7 +16,7 @@ try {
         private $apiUrl;
         
         public function __construct() {
-            $this->apiKey = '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';
+            $this->apiKey = '';
             $this->apiUrl = 'https://api.groq.com/openai/v1/chat/completions';
         }
         

@@ -12,7 +12,6 @@ class GroqAIService {
         $this->apiKey = '';
         $this->apiUrl = 'https://api.groq.com/openai/v1/chat/completions';
     }
-    // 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
     /**
      * Menganalisis hasil lab menggunakan AI
      * 
