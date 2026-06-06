@@ -78,7 +78,7 @@ class DokterController {
         $pasienData= $pasienModel->getById($user_id);
         
         $labDAO = new LabResultsDAO($db);
-        $pasienData = $labDAO->getAllLabResultsWithParameters($id); 
+        $pasienData = $labDAO->getAllLabResultsWithParameters($user_id); 
 
         require __DIR__ . '/../view/dokter/detail-pasien.php';
     }

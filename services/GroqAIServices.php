@@ -4,12 +4,14 @@
  * Groq AI Service Class
  * Menangani komunikasi dengan Groq API untuk analisis medis
  */
+require_once __DIR__ . '/../config/app.php';
+
 class GroqAIService {
     private $apiKey;
     private $apiUrl;
     
     public function __construct() {
-        $this->apiKey = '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';
+        $this->apiKey = app_groq_api_key();
         $this->apiUrl = 'https://api.groq.com/openai/v1/chat/completions';
     }
     

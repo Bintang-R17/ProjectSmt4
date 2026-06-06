@@ -2,6 +2,9 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/../config/database.php';
+
 /**
  * AI API Service Class
  */
@@ -10,7 +13,7 @@ class GroqAIService {
     private $apiUrl;
     
     public function __construct() {
-        $this->apiKey = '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';
+        $this->apiKey = app_groq_api_key();
         $this->apiUrl = 'https://api.groq.com/openai/v1/chat/completions';
     }
     
@@ -325,7 +328,7 @@ class MedicalAnalysisController {
                 return;
             }
             
-            $db = new Database();
+            $db = new \Database();
             $conn = $db->getConnection();
             
             if (!$conn instanceof mysqli) {

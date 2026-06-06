@@ -1,6 +1,9 @@
 <?php
 
 require_once __DIR__ . '/../autoload/autoloads.php';
+require_once __DIR__ . '/../model/GroqAIService.php';
+require_once __DIR__ . '/../model/sessionManager.php';
+require_once __DIR__ . '/../model/LabResultDAO.php';
 
 class MedicalAnalysisController {
     private $aiService;
@@ -8,18 +11,18 @@ class MedicalAnalysisController {
     private $labResultsDAO;
     
     public function __construct() {
-        $this->aiService = new GroqAIService();
-        $this->sessionManager = new SessionManager();
+        $this->aiService = new \GroqAIService();
+        $this->sessionManager = new \SessionManager();
         
         // Initialize database connection
-        $db = new Database();
+        $db = new \Database();
         $conn = $db->getConnection();
         
         if (!$conn instanceof mysqli) {
             throw new Exception("Database connection is not established.");
         }
         
-        $this->labResultsDAO = new LabResultsDAO($conn);
+        $this->labResultsDAO = new \LabResultsDAO($conn);
     }
     
     /**
@@ -95,6 +98,7 @@ class MedicalAnalysisController {
                 // Return response
                 echo json_encode([
                     'success' => true,
+                    'content' => $aiResponse,
                     'response' => $aiResponse,
                     'timestamp' => date('Y-m-d H:i:s')
                 ]);

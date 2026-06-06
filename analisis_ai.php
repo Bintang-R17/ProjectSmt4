@@ -4,6 +4,9 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ini_set('log_errors', 1);
 
+require_once __DIR__ . '/config/app.php';
+require_once __DIR__ . '/config/database.php';
+
 // Ensure no output before JSON response
 ob_start();
 
@@ -16,7 +19,7 @@ try {
         private $apiUrl;
         
         public function __construct() {
-            $this->apiKey = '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';
+            $this->apiKey = app_groq_api_key();
             $this->apiUrl = 'https://api.groq.com/openai/v1/chat/completions';
         }
         
@@ -246,7 +249,7 @@ DISCLAIMER: Analisis ini hanya untuk referensi. Konsultasikan dengan dokter untu
                     throw new Exception("Database class not found after including config");
                 }
                 
-                $db = new Database();
+                $db = new \Database();
                 $conn = $db->getConnection();
                 
                 if (!$conn) {
@@ -349,6 +352,7 @@ DISCLAIMER: Analisis ini hanya untuk referensi. Konsultasikan dengan dokter untu
             $response = [
                 'success' => true,
                 'content' => $content,
+                'response' => $content,
                 'timestamp' => date('Y-m-d H:i:s')
             ];
             

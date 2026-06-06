@@ -1,10 +1,12 @@
 <?php
 
-// Autoload config
+require_once __DIR__ . '/../vendor/autoload.php';
+
+// Shared app helpers and runtime config
+require_once __DIR__ . '/../config/app.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/session.php';
 startSession();
-require_once __DIR__ . '/../config/database.php';
 
 // Autoload controller
 require_once __DIR__ . '/../controller/AuthController.php';

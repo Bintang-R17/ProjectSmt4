@@ -20,8 +20,12 @@ class PembayaranService {
 
     public function buatTransaksiMidtrans($hasil_id) {
         // Ambil data hasil pemeriksaan
-        $q = $this->conn->query("SELECT * FROM hasil_pemeriksaan WHERE id = $hasil_id");
-        $row = $q->fetch_assoc();
+        $stmt = $this->conn->prepare("SELECT * FROM hasil_pemeriksaan WHERE id = ?");
+        $stmt->bind_param("i", $hasil_id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+        $stmt->close();
 
         $nominal = 100000;
         $order_id = 'ORDER-' . time();
@@ -48,12 +52,17 @@ class PembayaranService {
 
         // Simpan pembayaran ke database dengan status awal "pending"
         $petugas_id = 9; // ganti dengan $_SESSION['id'] jika pakai session
-        $this->conn->query("
+        $metode = 'Transfer Bank';
+        $status = 'paid';
+        
+        $stmtInsert = $this->conn->prepare("
             INSERT INTO pembayaran 
             (hasil_pemeriksaan_id, petugas_id, order_id, nominal, metode_pembayaran, status) 
-            VALUES 
-            ($hasil_id, $petugas_id, '$order_id', $nominal, 'Transfer Bank', 'paid')
+            VALUES (?, ?, ?, ?, ?, ?)
         ");
+        $stmtInsert->bind_param("iisiss", $hasil_id, $petugas_id, $order_id, $nominal, $metode, $status);
+        $stmtInsert->execute();
+        $stmtInsert->close();
 
         return $snapToken;
     }
